@@ -10,7 +10,7 @@ use App\Modules\Access\Services\AccessService;
 test('owner sees all pages in sidebar and can access every route', function (): void {
     $owner = User::query()->create([
         'name' => 'خالد عبد الرحمن',
-        'username' => 'khaled.admin',
+        'username' => 'academy.eagles',
         'password' => 'secret-password',
         'job_title' => 'Academy Manager',
         'is_owner' => true,

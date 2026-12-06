@@ -22,7 +22,7 @@ final class OwnerSeeder extends Seeder
         $branchId = Branch::query()->where('is_active', true)->orderBy('id')->value('id');
 
         User::query()->updateOrCreate(
-            ['username' => 'khaled.admin'],
+            ['username' => 'academy.eagles'],
             [
                 'branch_id' => $branchId,
                 'name' => 'خالد عبد الرحمن',

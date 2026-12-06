@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Lineup\Http\Requests;
 
-use App\Modules\Lineup\Enums\Formation;
+use App\Modules\Lineup\Models\LineupFormation;
 use App\Modules\Lineup\Queries\EligiblePlayers;
 use App\Modules\Training\Models\Fixture;
 use Illuminate\Foundation\Http\FormRequest;
@@ -37,7 +37,7 @@ final class SaveLineupRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'formation' => ['required', Rule::enum(Formation::class)],
+            'formation' => ['required', Rule::in(LineupFormation::validNames())],
             'intent' => ['required', Rule::in(['draft', 'publish'])],
             'lineup_version' => ['required', 'integer', 'min:0'],
             'slots' => ['required', 'array', 'size:11'],

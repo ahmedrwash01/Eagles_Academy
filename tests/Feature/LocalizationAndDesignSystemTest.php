@@ -39,7 +39,7 @@ test('owner seeder creates owner from config and fails when password is missing'
     config()->set('academy.seed_owner_password', 'owner-pass-123');
     (new OwnerSeeder)->run();
 
-    $owner = User::query()->where('username', 'khaled.admin')->first();
+    $owner = User::query()->where('username', 'academy.eagles')->first();
     expect($owner)->not->toBeNull()
         ->and($owner?->name)->toBe('خالد عبد الرحمن')
         ->and($owner?->is_owner)->toBeTrue()

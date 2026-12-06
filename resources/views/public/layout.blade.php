@@ -15,6 +15,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', $isRtl ? 'أكاديمية النسور لكرة القدم · العبور' : 'Eagles Football Academy · Obour City')</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         html, body {
@@ -34,12 +35,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
             {{-- Brand --}}
             <a href="{{ route('public.home') }}" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
-                <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#C8102E] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:bg-[#A60D24] transition">
-                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 7v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V7l-8-5z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5L12 10l2.5 2.5M12 10v6"/>
-                    </svg>
-                </span>
+                <img src="{{ asset('images/logo.png') }}" alt="{{ $isRtl ? 'أكاديمية النسور' : 'Eagles Academy' }}"
+                     class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl object-cover shrink-0 shadow-sm">
                 <div class="leading-tight truncate">
                     <div class="font-display font-extrabold text-base sm:text-lg text-[#111114] truncate">
                         {{ $isRtl ? 'أكاديمية النسور' : 'Eagles Academy' }}

@@ -6,6 +6,7 @@ namespace App\Modules\Lineup\Queries;
 
 use App\Modules\Lineup\Enums\Formation;
 use App\Modules\Lineup\Models\FixtureLineupPlayer;
+use App\Modules\Lineup\Models\LineupFormation;
 use App\Modules\Lineup\Support\FormationLayout;
 use App\Modules\Players\Models\Player;
 use App\Modules\Training\Models\Fixture;
@@ -63,10 +64,19 @@ final class LineupEditorData
             }
         }
 
-        $formation = Formation::tryFrom($fixture->formation) ?? Formation::FourThreeThree;
+        $dbFormations = LineupFormation::activeList();
+        $formations = $dbFormations->isNotEmpty()
+            ? $dbFormations->map(static fn (LineupFormation $f): array => ['id' => $f->id, 'name' => $f->name])->all()
+            : array_map(static fn (Formation $c): array => ['id' => null, 'name' => $c->value], Formation::cases());
+
+        $formationNames = array_column($formations, 'name');
+        $formationName = in_array($fixture->formation, $formationNames, true)
+            ? $fixture->formation
+            : ($formationNames[0] ?? Formation::FourThreeThree->value);
+
         $layouts = [];
-        foreach (Formation::cases() as $case) {
-            $layouts[$case->value] = FormationLayout::slots($case);
+        foreach ($formationNames as $name) {
+            $layouts[$name] = FormationLayout::slots($name);
         }
 
         $playersById = $groups['eligible']->mapWithKeys(static fn (Player $p): array => [
@@ -82,11 +92,12 @@ final class LineupEditorData
             'fixture' => $fixture,
             'upcomingFixtures' => $upcomingFixtures,
             'unavailable' => $groups['unavailable'],
-            'formation' => $formation,
+            'formation' => $formationName,
+            'formations' => $formations,
             'layouts' => $layouts,
             'isLocked' => $fixture->kickoff_at->isPast() || $fixture->cancelled_at !== null,
             'initialState' => [
-                'formation' => $formation->value,
+                'formation' => $formationName,
                 'slots' => $slots,
                 'bench' => $benchIds,
                 'players' => $playersById,

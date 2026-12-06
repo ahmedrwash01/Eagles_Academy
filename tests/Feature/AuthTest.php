@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\RateLimiter;
 test('user can log in with valid username and password', function (): void {
     $user = User::query()->create([
         'name' => 'خالد عبد الرحمن',
-        'username' => 'khaled.admin',
+        'username' => 'academy.eagles',
         'password' => 'secret-password',
         'job_title' => 'Academy Manager',
         'is_owner' => true,
@@ -18,7 +18,7 @@ test('user can log in with valid username and password', function (): void {
     ]);
 
     $response = $this->post(route('auth.login.store'), [
-        'username' => 'khaled.admin',
+        'username' => 'academy.eagles',
         'password' => 'secret-password',
     ]);
 

@@ -28,7 +28,7 @@ final class SaveLineup
      */
     public function execute(
         Fixture $fixture,
-        Formation $formation,
+        Formation|string $formation,
         array $slots,
         array $bench,
         LineupStatus $targetStatus,
@@ -86,8 +86,10 @@ final class SaveLineup
                 ]);
             }
 
+            $formationName = $formation instanceof Formation ? $formation->value : $formation;
+
             $fresh->update([
-                'formation' => $formation->value,
+                'formation' => $formationName,
                 'lineup_status' => $targetStatus,
                 'lineup_version' => $fresh->lineup_version + 1,
                 'lineup_updated_at' => now(),

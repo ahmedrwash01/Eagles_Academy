@@ -6,7 +6,6 @@ namespace App\Modules\Lineup\Http\Controllers;
 
 use App\Modules\Access\Models\User;
 use App\Modules\Lineup\Actions\SaveLineup;
-use App\Modules\Lineup\Enums\Formation;
 use App\Modules\Lineup\Exceptions\StaleLineupVersionException;
 use App\Modules\Lineup\Http\Requests\SaveLineupRequest;
 use App\Modules\Lineup\Queries\LineupEditorData;
@@ -57,7 +56,7 @@ final class LineupController
         try {
             $action->execute(
                 fixture: $fixture,
-                formation: Formation::from((string) $request->validated('formation')),
+                formation: (string) $request->validated('formation'),
                 slots: $slots,
                 bench: $bench,
                 targetStatus: $status,

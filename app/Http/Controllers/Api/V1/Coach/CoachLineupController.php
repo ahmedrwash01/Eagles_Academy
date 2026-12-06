@@ -8,7 +8,7 @@ use App\Http\Api\V1\Support\CoachAccess;
 use App\Http\Api\V1\Support\MobileUserPayload;
 use App\Modules\Access\Models\User;
 use App\Modules\Lineup\Actions\SaveLineup;
-use App\Modules\Lineup\Enums\Formation;
+use App\Modules\Lineup\Models\LineupFormation;
 use App\Modules\Lineup\Models\FixtureLineupPlayer;
 use App\Modules\Players\Models\Player;
 use App\Modules\Settings\Enums\SettingKey;
@@ -42,7 +42,7 @@ final class CoachLineupController
         $fixture = $this->resolveOwnedFixture($coach->teams->pluck('id')->all(), $matchId);
 
         $validated = $request->validate([
-            'formation' => ['required', Rule::in(array_column(Formation::cases(), 'value'))],
+            'formation' => ['required', Rule::in(LineupFormation::validNames())],
             'starters' => ['required', 'array'],
             'bench' => ['nullable', 'array'],
             'published' => ['required', 'boolean'],
@@ -73,7 +73,7 @@ final class CoachLineupController
         try {
             $saved = $saveLineup->execute(
                 fixture: $fixture,
-                formation: Formation::from((string) $validated['formation']),
+                formation: (string) $validated['formation'],
                 slots: $slots,
                 bench: $bench,
                 targetStatus: $targetStatus,
