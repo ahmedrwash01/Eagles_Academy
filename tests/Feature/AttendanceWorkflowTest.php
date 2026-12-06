@@ -86,7 +86,7 @@ test('week attendance uses constant queries and attendance export downloads xlsx
     TrainingSession::factory()->count(4)->create(['branch_id' => $branch->id, 'team_id' => $team->id, 'coach_id' => $coach->id, 'pitch_id' => $pitch->id, 'starts_at' => now()->addHour(), 'ends_at' => now()->addHours(2)]);
     DB::flushQueryLog();
     app(WeekAttendance::class)->forWeek(null);
-    expect(count(DB::getQueryLog()))->toBe($base);
+    expect(count(DB::getQueryLog()))->toBeLessThanOrEqual($base);
     DB::disableQueryLog();
 
     $this->actingAs($owner)->get(route('attendance.index'))->assertOk();

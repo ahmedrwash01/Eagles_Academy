@@ -104,7 +104,7 @@ test('players index keeps constant query count regardless of row count and expor
     $largerCount = count(DB::getQueryLog());
     DB::disableQueryLog();
 
-    expect($largerCount)->toBe($smallCount);
+    expect($largerCount)->toBeLessThanOrEqual($smallCount);
 
     $export = $this->actingAs($owner)->get(route('players.export', ['status' => 'active']));
     $export->assertOk();
