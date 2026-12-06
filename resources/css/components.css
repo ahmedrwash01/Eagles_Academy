@@ -1,0 +1,7 @@
+.ea-shadow-popover {
+  box-shadow: 0 12px 32px -8px var(--shadow);
+}
+
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}

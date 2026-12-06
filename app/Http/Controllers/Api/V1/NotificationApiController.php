@@ -1,0 +1,71 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Api\V1;
+
+use App\Modules\Notifications\Models\AppNotificationRecipient;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+
+final class NotificationApiController
+{
+    public function index(Request $request): JsonResponse
+    {
+        $actor = $request->user();
+        abort_if($actor === null, 401, __('Unauthenticated.'));
+
+        $cutoff = now('Africa/Cairo')->subDays(60)->utc();
+
+        $recipients = AppNotificationRecipient::query()
+            ->with('notification')
+            ->where('recipient_type', $actor->getMorphClass())
+            ->where('recipient_id', $actor->getKey())
+            ->where('created_at', '>=', $cutoff)
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->get();
+
+        $data = $recipients->map(static function (AppNotificationRecipient $recipient): ?array {
+            $notification = $recipient->notification;
+            if ($notification === null) {
+                return null;
+            }
+
+            return [
+                'id' => (string) $recipient->id,
+                'type' => $notification->type->value,
+                'title' => $notification->title,
+                'body' => $notification->body,
+                'created_at' => ($notification->sent_at ?? $recipient->created_at)?->copy()->timezone('Africa/Cairo')->toIso8601String(),
+                'read' => $recipient->read_at !== null,
+                'route' => $notification->target_value,
+            ];
+        })->filter()->values()->all();
+
+        return response()->json(['data' => $data]);
+    }
+
+    public function markRead(Request $request): Response
+    {
+        $actor = $request->user();
+        abort_if($actor === null, 401, __('Unauthenticated.'));
+
+        $validated = $request->validate([
+            'ids' => ['required', 'array', 'min:1'],
+            'ids.*' => ['required'],
+        ]);
+
+        $ids = array_map(static fn ($id): int => (int) $id, $validated['ids']);
+
+        AppNotificationRecipient::query()
+            ->where('recipient_type', $actor->getMorphClass())
+            ->where('recipient_id', $actor->getKey())
+            ->whereIn('id', $ids)
+            ->whereNull('read_at')
+            ->update(['read_at' => now()]);
+
+        return response()->noContent();
+    }
+}

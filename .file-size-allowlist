@@ -1,0 +1,7 @@
+# Documented file-size allowlist (> 150 lines)
+# Format: relative/path/to/file  # reason
+
+config/session.php                                                          # Laravel framework config with inline documentation
+config/database.php                                                         # Laravel framework config with inline documentation
+app/Modules/Shared/Database/Seeders/DemoTournamentsTripsForumSeeder.php     # Local-only demo data fixture seeder
+app/Modules/Shared/Database/Seeders/DemoContentAndComplaintsSeeder.php      # Local-only demo data fixture seeder

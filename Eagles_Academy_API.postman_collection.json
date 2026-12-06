@@ -1,0 +1,1542 @@
+{
+    "info": {
+        "_postman_id": "eagles-academy-v1-collection",
+        "name": "Eagles Academy Mobile API v1",
+        "description": "Complete Postman collection covering all 43 API v1 endpoints for Eagles Football Academy.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://127.0.0.1:8000/api/v1"
+        },
+        {
+            "key": "locale", 
+            "value": "ar"
+        },
+        {
+            "key": "token",
+            "value": ""
+        },
+        {
+            "key": "device_token",
+            "value": "sample-fcm-token"
+        },
+        {
+            "key": "player_id",
+            "value": "1"
+        },
+        {
+            "key": "payment_id",
+            "value": "1"
+        },
+        {
+            "key": "banner_id",
+            "value": "1"
+        },
+        {
+            "key": "session_id",
+            "value": "1"
+        },
+        {
+            "key": "match_id",
+            "value": "1"
+        }
+    ],
+    "item": [
+        {
+            "name": "1. Health & App Config",
+            "item": [
+                {
+                    "name": "Health Check",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/health",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "health"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get App Config",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/app/config",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "app",
+                                "config"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "2. Auth & Devices",
+            "item": [
+                {
+                    "name": "Login (Parent / Player / Coach)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/auth/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "login"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"phone\": \"01099887766\",\n    \"password\": \"password123\",\n    \"role\": \"parent\"\n}"
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const res = pm.response.json();",
+                                    "if (res && res.data && res.data.token) {",
+                                    "    pm.collectionVariables.set(\"token\", res.data.token);",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Register Parent & Player",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/auth/register",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "register"
+                            ]
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "parent_name",
+                                    "value": "أحمد محمد",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "parent_phone",
+                                    "value": "01012345678",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "password",
+                                    "value": "Password123!",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "player_name",
+                                    "value": "عمر أحمد",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "birth_date",
+                                    "value": "2015-05-10",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "branch_id",
+                                    "value": "1",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "medical_certificate",
+                                    "type": "file",
+                                    "src": ""
+                                }
+                            ]
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const res = pm.response.json();",
+                                    "if (res && res.data && res.data.token) {",
+                                    "    pm.collectionVariables.set(\"token\", res.data.token);",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Get Current User (/auth/me)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/auth/me",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "me"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/auth/logout",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "logout"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Forgot Password",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/auth/password/forgot",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "password",
+                                "forgot"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"phone\": \"01099887766\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Reset Password",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/auth/password/reset",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "password",
+                                "reset"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"phone\": \"01099887766\",\n    \"code\": \"123456\",\n    \"password\": \"NewPass123!\",\n    \"password_confirmation\": \"NewPass123!\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Register Device Token (FCM)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/devices",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "devices"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"token\": \"{{device_token}}\",\n    \"platform\": \"android\",\n    \"language\": \"ar\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Device Token",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/devices/{{device_token}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "devices",
+                                "{{device_token}}"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "3. Parent & Players",
+            "item": [
+                {
+                    "name": "Add Child Player",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/players",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "players"
+                            ]
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "name",
+                                    "value": "زياد أحمد",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "birth_date",
+                                    "value": "2017-03-15",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "branch_id",
+                                    "value": "1",
+                                    "type": "text"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Player Home Dashboard",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/players/{{player_id}}/home",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "players",
+                                "{{player_id}}",
+                                "home"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Player Profile",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/players/{{player_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "players",
+                                "{{player_id}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Player Schedule",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/players/{{player_id}}/schedule?from=2026-12-01&to=2026-12-31",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "players",
+                                "{{player_id}}",
+                                "schedule"
+                            ],
+                            "query": [
+                                {
+                                    "key": "from",
+                                    "value": "2026-12-01"
+                                },
+                                {
+                                    "key": "to",
+                                    "value": "2026-12-31"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Player Attendance",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/players/{{player_id}}/attendance?year=2026&month=12",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "players",
+                                "{{player_id}}",
+                                "attendance"
+                            ],
+                            "query": [
+                                {
+                                    "key": "year",
+                                    "value": "2026"
+                                },
+                                {
+                                    "key": "month",
+                                    "value": "12"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Player Evaluation",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/players/{{player_id}}/evaluation",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "players",
+                                "{{player_id}}",
+                                "evaluation"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Player Subscriptions",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/players/{{player_id}}/subscriptions",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "players",
+                                "{{player_id}}",
+                                "subscriptions"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Payment",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/payments",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "payments"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"player_id\": 1,\n    \"kind\": \"subscription\",\n    \"plan_id\": 1,\n    \"method\": \"instapay\",\n    \"idempotency_key\": \"pay-{{$guid}}\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Upload Payment Proof",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/payments/{{payment_id}}/proof",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "payments",
+                                "{{payment_id}}",
+                                "proof"
+                            ]
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "receipt",
+                                    "type": "file",
+                                    "src": ""
+                                },
+                                {
+                                    "key": "payment_account_id",
+                                    "value": "1",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "reference",
+                                    "value": "TXN-987654",
+                                    "type": "text"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Private Booking",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/private-bookings",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "private-bookings"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"player_id\": 1,\n    \"package_id\": 1,\n    \"preferred_days\": [\n        \"saturday\",\n        \"tuesday\"\n    ],\n    \"preferred_time\": \"18:00\",\n    \"notes\": \"تركيز على التسديد\"\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "4. Academy Content & Complaints",
+            "item": [
+                {
+                    "name": "Get Banners",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/academy/banners",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "academy",
+                                "banners"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Track Banner Click",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/academy/banners/{{banner_id}}/click",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "academy",
+                                "banners",
+                                "{{banner_id}}",
+                                "click"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get News",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/academy/news?category=all",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "academy",
+                                "news"
+                            ],
+                            "query": [
+                                {
+                                    "key": "category",
+                                    "value": "all"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Trips",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/academy/trips",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "academy",
+                                "trips"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Tournaments",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/academy/tournaments",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "academy",
+                                "tournaments"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Submit Complaint",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/academy/complaints",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "academy",
+                                "complaints"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"player_id\": 1,\n    \"category_id\": 1,\n    \"subject\": \"استفسار عن موعد التمرين\",\n    \"body\": \"يرجى تأكيد موعد تمرين يوم الثلاثاء.\",\n    \"idempotency_key\": \"cmp-{{$guid}}\"\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "5. Academy Info Pages",
+            "item": [
+                {
+                    "name": "Get Article by Slug",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/academy/info/articles/about_us",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "academy",
+                                "info",
+                                "articles",
+                                "about_us"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Achievements",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/academy/info/achievements",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "academy",
+                                "info",
+                                "achievements"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get First Team",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/academy/info/first-team",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "academy",
+                                "info",
+                                "first-team"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Pitches",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/academy/info/pitches",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "academy",
+                                "info",
+                                "pitches"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Programs",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/academy/info/programs",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "academy",
+                                "info",
+                                "programs"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Partners / Sponsors",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/academy/info/partners/sponsors",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "academy",
+                                "info",
+                                "partners",
+                                "sponsors"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Contact Info",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/academy/info/contact",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "academy",
+                                "info",
+                                "contact"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Forum Events",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/academy/info/events",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "academy",
+                                "info",
+                                "events"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "6. Notifications",
+            "item": [
+                {
+                    "name": "List Notifications",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/notifications",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "notifications"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Mark Notifications as Read",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/notifications/read",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "notifications",
+                                "read"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"all\": true\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "7. Coach Area",
+            "item": [
+                {
+                    "name": "Coach Today Dashboard",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/coach/today",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "coach",
+                                "today"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Session Roster",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/coach/sessions/{{session_id}}/roster",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "coach",
+                                "sessions",
+                                "{{session_id}}",
+                                "roster"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Save Session Attendance",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/coach/sessions/{{session_id}}/attendance",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "coach",
+                                "sessions",
+                                "{{session_id}}",
+                                "attendance"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"version\": 1,\n    \"entries\": [\n        {\n            \"player_id\": 1,\n            \"status\": \"present\"\n        }\n    ]\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Get Pending Evaluations",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/coach/evaluations/pending",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "coach",
+                                "evaluations",
+                                "pending"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Submit Player Evaluation",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/coach/evaluations",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "coach",
+                                "evaluations"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"player_id\": 1,\n    \"period\": \"2026-12\",\n    \"scores\": {\n        \"technique\": 8,\n        \"fitness\": 8,\n        \"discipline\": 9\n    },\n    \"notes\": \"أداء ممتاز والتزام عالٍ.\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Get Match Lineup",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/coach/matches/{{match_id}}/lineup",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "coach",
+                                "matches",
+                                "{{match_id}}",
+                                "lineup"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Match Lineup",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept-Language",
+                                "value": "{{locale}}"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/coach/matches/{{match_id}}/lineup",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "coach",
+                                "matches",
+                                "{{match_id}}",
+                                "lineup"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"formation\": \"4-3-3\",\n    \"lineup_version\": 1,\n    \"publish\": true,\n    \"starters\": [\n        {\n            \"slot_index\": 0,\n            \"player_id\": 1\n        }\n    ],\n    \"bench\": []\n}"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

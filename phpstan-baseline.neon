@@ -1,0 +1,295 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method App\\Modules\\Academy\\Models\\Branch\:\:name\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Academy/Models/Branch.php
+
+		-
+			message: '#^Method App\\Modules\\Academy\\Models\\Competition\:\:name\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Academy/Models/Competition.php
+
+		-
+			message: '#^Method App\\Modules\\Academy\\Models\\Team\:\:name\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Academy/Models/Team.php
+
+		-
+			message: '#^Method App\\Modules\\AcademyPages\\Models\\AcademyItem\:\:subtitle\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/AcademyPages/Models/AcademyItem.php
+
+		-
+			message: '#^Method App\\Modules\\AcademyPages\\Models\\AcademyItem\:\:title\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/AcademyPages/Models/AcademyItem.php
+
+		-
+			message: '#^Method App\\Modules\\AcademyPages\\Models\\AcademySection\:\:body\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/AcademyPages/Models/AcademySection.php
+
+		-
+			message: '#^Method App\\Modules\\AcademyPages\\Models\\AcademySection\:\:description\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/AcademyPages/Models/AcademySection.php
+
+		-
+			message: '#^Method App\\Modules\\AcademyPages\\Models\\AcademySection\:\:title\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/AcademyPages/Models/AcademySection.php
+
+		-
+			message: '#^Method App\\Modules\\Banners\\Http\\Requests\\SaveBannerRequest\:\:after\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Modules/Banners/Http/Requests/SaveBannerRequest.php
+
+		-
+			message: '#^Method App\\Modules\\Banners\\Models\\Banner\:\:subtitle\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Banners/Models/Banner.php
+
+		-
+			message: '#^Method App\\Modules\\Banners\\Models\\Banner\:\:title\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Banners/Models/Banner.php
+
+		-
+			message: '#^Method App\\Modules\\Billing\\Http\\Requests\\UpdateOfferPricesRequest\:\:after\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Modules/Billing/Http/Requests/UpdateOfferPricesRequest.php
+
+		-
+			message: '#^Method App\\Modules\\Billing\\Models\\SubscriptionPlan\:\:name\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Billing/Models/SubscriptionPlan.php
+
+		-
+			message: '#^Method App\\Modules\\Complaints\\Models\\ComplaintCategory\:\:complaints\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Complaints/Models/ComplaintCategory.php
+
+		-
+			message: '#^Method App\\Modules\\Complaints\\Models\\ComplaintCategory\:\:name\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Complaints/Models/ComplaintCategory.php
+
+		-
+			message: '#^Method App\\Modules\\Complaints\\Models\\ComplaintCategory\:\:scopeActive\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Complaints/Models/ComplaintCategory.php
+
+		-
+			message: '#^Method App\\Modules\\Complaints\\Models\\ComplaintCategory\:\:scopeActive\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Complaints/Models/ComplaintCategory.php
+
+		-
+			message: '#^Method App\\Modules\\Complaints\\Models\\ComplaintCategory\:\:scopeOrdered\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Complaints/Models/ComplaintCategory.php
+
+		-
+			message: '#^Method App\\Modules\\Complaints\\Models\\ComplaintCategory\:\:scopeOrdered\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Complaints/Models/ComplaintCategory.php
+
+		-
+			message: '#^Method App\\Modules\\Complaints\\Models\\ComplaintReply\:\:author\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Complaints/Models/ComplaintReply.php
+
+		-
+			message: '#^Method App\\Modules\\Complaints\\Models\\ComplaintReply\:\:complaint\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Complaints/Models/ComplaintReply.php
+
+		-
+			message: '#^Method App\\Modules\\Complaints\\Queries\\ComplaintsList\:\:paginate\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Complaints/Queries/ComplaintsList.php
+
+		-
+			message: '#^Method App\\Modules\\Content\\Models\\NewsPost\:\:author\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Content/Models/NewsPost.php
+
+		-
+			message: '#^Method App\\Modules\\Content\\Models\\NewsPost\:\:body\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Content/Models/NewsPost.php
+
+		-
+			message: '#^Method App\\Modules\\Content\\Models\\NewsPost\:\:scopePublished\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Content/Models/NewsPost.php
+
+		-
+			message: '#^Method App\\Modules\\Content\\Models\\NewsPost\:\:scopePublished\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Content/Models/NewsPost.php
+
+		-
+			message: '#^Method App\\Modules\\Content\\Models\\NewsPost\:\:title\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Content/Models/NewsPost.php
+
+		-
+			message: '#^Method App\\Modules\\Content\\Queries\\NewsList\:\:paginate\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Content/Queries/NewsList.php
+
+		-
+			message: '#^Method App\\Modules\\Finance\\Models\\ExpenseCategory\:\:name\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Finance/Models/ExpenseCategory.php
+
+		-
+			message: '#^Method App\\Modules\\Forum\\Models\\ForumEvent\:\:description\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Forum/Models/ForumEvent.php
+
+		-
+			message: '#^Method App\\Modules\\Forum\\Models\\ForumEvent\:\:location\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Forum/Models/ForumEvent.php
+
+		-
+			message: '#^Method App\\Modules\\Forum\\Models\\ForumEvent\:\:title\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Forum/Models/ForumEvent.php
+
+		-
+			message: '#^Method App\\Modules\\Forum\\Queries\\ForumEventList\:\:paginate\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Forum/Queries/ForumEventList.php
+
+		-
+			message: '#^Method App\\Modules\\Inventory\\Models\\InventoryProduct\:\:name\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Inventory/Models/InventoryProduct.php
+
+		-
+			message: '#^Method App\\Modules\\Notifications\\Http\\Requests\\SendNotificationRequest\:\:after\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Modules/Notifications/Http/Requests/SendNotificationRequest.php
+
+		-
+			message: '#^Method App\\Modules\\Notifications\\Http\\Requests\\UpdateRuleTemplateRequest\:\:after\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Modules/Notifications/Http/Requests/UpdateRuleTemplateRequest.php
+
+		-
+			message: '#^Method App\\Modules\\Notifications\\Models\\AppNotification\:\:body\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Notifications/Models/AppNotification.php
+
+		-
+			message: '#^Method App\\Modules\\Notifications\\Models\\AppNotification\:\:title\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Notifications/Models/AppNotification.php
+
+		-
+			message: '#^Method App\\Modules\\Notifications\\Queries\\NotificationLog\:\:paginate\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Notifications/Queries/NotificationLog.php
+
+		-
+			message: '#^Method App\\Modules\\Ratings\\Models\\RatingCriterion\:\:name\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Ratings/Models/RatingCriterion.php
+
+		-
+			message: '#^Method App\\Modules\\Tournaments\\Http\\Requests\\SaveStandingsRequest\:\:after\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Modules/Tournaments/Http/Requests/SaveStandingsRequest.php
+
+		-
+			message: '#^Method App\\Modules\\Training\\Models\\Pitch\:\:name\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Training/Models/Pitch.php
+
+		-
+			message: '#^Method App\\Modules\\Trips\\Exports\\TripRegistrantsExport\:\:collection\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Trips/Exports/TripRegistrantsExport.php
+
+		-
+			message: '#^Method App\\Modules\\Trips\\Models\\Trip\:\:description\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Trips/Models/Trip.php
+
+		-
+			message: '#^Method App\\Modules\\Trips\\Models\\Trip\:\:includes\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Trips/Models/Trip.php
+
+		-
+			message: '#^Method App\\Modules\\Trips\\Models\\Trip\:\:program\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Trips/Models/Trip.php
+
+		-
+			message: '#^Method App\\Modules\\Trips\\Models\\Trip\:\:title\(\) return type with generic class Illuminate\\Database\\Eloquent\\Casts\\Attribute does not specify its types\: TGet, TSet$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Trips/Models/Trip.php
+
+		-
+			message: '#^Method App\\Modules\\Trips\\Queries\\TripList\:\:applyFilter\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Trips/Queries/TripList.php
+
+		-
+			message: '#^Method App\\Modules\\Trips\\Queries\\TripList\:\:paginate\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Modules/Trips/Queries/TripList.php

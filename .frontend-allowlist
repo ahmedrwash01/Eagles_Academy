@@ -1,0 +1,11 @@
+# Documented frontend-convention allowlist
+app/Modules/Shared/Resources/views/components/layout/head.blade.php             # Pre-paint theme snippet (explicitly exempted)
+app/Modules/Finance/Resources/views/report.blade.php                            # Standalone printable/PDF financial report
+app/Modules/Pos/Resources/views/receipt.blade.php                               # Standalone thermal POS receipt
+app/Modules/Pos/Resources/views/shift/report.blade.php                          # Standalone printable/PDF shift report
+app/Modules/Lineup/Resources/views/components/pitch.blade.php                   # Pitch CSS custom properties & stripes
+app/Modules/Finance/Resources/views/partials/breakdown-bars.blade.php           # Dynamic percentage bar width
+app/Modules/Notifications/Resources/views/partials/log-table.blade.php          # Dynamic read-rate bar width
+app/Modules/PrivateBookings/Resources/views/partials/active-packages.blade.php  # Dynamic progress bar width
+app/Modules/Shared/Resources/views/components/ui/bar-chart.blade.php            # Dynamic bar height percentage
+app/Modules/Shared/Resources/views/components/ui/progress-bar.blade.php         # Dynamic progress width percentage

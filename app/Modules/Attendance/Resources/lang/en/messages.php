@@ -1,0 +1,82 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'title' => 'Attendance & Ratings',
+    'subtitle' => 'What coaches record from the app appears here; management can review and edit it, and guardians see the same numbers',
+    'export_excel' => 'Export Excel',
+    'save_changes' => 'Save changes',
+    'saved_toast' => 'Attendance sheet saved.',
+    'statuses' => [
+        'present' => 'Present',
+        'excused' => 'Excused',
+        'absent' => 'Absent',
+    ],
+    'via' => [
+        'dashboard' => 'dashboard',
+        'coach_app' => 'coach app',
+    ],
+    'tiles' => [
+        'rate_title' => 'Attendance rate — month',
+        'rate_sub' => 'All teams',
+        'absences_title' => 'Absences this month',
+        'absences_sub' => ':excused excused · :absent unexcused',
+        'unrecorded_title' => 'Sessions with no attendance',
+        'unrecorded_sub' => 'Automatic reminder to coach',
+        'ratings_title' => 'Ratings — month',
+        'ratings_sub' => ':due due before :date',
+    ],
+    'week' => [
+        'heading' => 'Week sessions & matches',
+        'prev' => 'Previous week',
+        'today' => 'Today',
+        'next' => 'Next week',
+        'empty' => 'No sessions or matches in this week.',
+        'counts' => ':present present · :absences absent',
+        'not_recorded' => 'Not recorded',
+        'upcoming' => 'Upcoming',
+    ],
+    'badges' => [
+        'recorded_by_coach' => 'Recorded by coach',
+        'recorded_by_management' => 'Recorded by management',
+        'edited_by_management' => 'Edited by management',
+    ],
+    'panel' => [
+        'title' => 'Attendance · :title — :day :time',
+        'recorded_meta' => 'Recorded by :name · :time',
+        'never_recorded' => 'Not recorded yet (default: Present)',
+        'note' => 'Edits are logged under the editor\'s name, guardians see them, and changing to absent notifies them.',
+        'readonly_upcoming' => 'This entry has not started yet and cannot be recorded.',
+        'readonly_cancelled' => 'This entry was cancelled and is read-only.',
+        'no_players' => 'No expected players for this entry.',
+        'empty' => 'Select a session or match from the week list to view or record attendance.',
+    ],
+    'profile' => [
+        'title' => 'Attendance & Last Rating',
+        'rate_label' => 'Season attendance rate',
+        'sessions_label' => 'Sessions this season',
+        'last_rating' => 'Last published rating',
+        'no_attendance' => 'No attendance records in the current season yet.',
+        'no_rating' => 'No published rating yet.',
+    ],
+    'export' => [
+        'attendance_sheet' => 'Attendance',
+        'ratings_sheet' => 'Ratings',
+        'player' => 'Player',
+        'team' => 'Team',
+        'entry_type' => 'Type',
+        'recorded_at' => 'Recorded at',
+        'status' => 'Status',
+        'coach' => 'Coach',
+        'average' => 'Average',
+        'note' => 'Coach note',
+        'published' => 'Published',
+    ],
+    'errors' => [
+        'not_started' => 'Attendance cannot be recorded before the entry starts.',
+        'cancelled' => 'Attendance cannot be recorded for a cancelled entry.',
+        'invalid_players' => 'Submitted players do not match the expected roster.',
+        'stale_sheet' => 'Attendance sheet was changed by :name, please reload.',
+    ],
+];
