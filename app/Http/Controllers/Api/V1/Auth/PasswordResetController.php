@@ -103,7 +103,7 @@ final class PasswordResetController
                 'player_must_change_password' => false,
             ])->save();
             $account->tokens()->delete();
-        } elseif ($account instanceof Coach && $account->user !== null) {
+        } elseif ($account->user !== null) {
             $account->user->forceFill([
                 'password' => (string) $validated['password'],
                 'must_change_password' => false,

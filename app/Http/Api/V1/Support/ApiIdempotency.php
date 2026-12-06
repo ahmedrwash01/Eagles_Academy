@@ -17,7 +17,7 @@ final class ApiIdempotency
             return null;
         }
 
-        $actor = $request->user();
+        $actor = ApiActor::resolve($request);
         $actorId = $actor !== null ? $actor::class.':'.$actor->getKey() : (string) $request->ip();
 
         /** @var array{status: int, body: array<string, mixed>}|null $cached */
@@ -37,7 +37,7 @@ final class ApiIdempotency
             return;
         }
 
-        $actor = $request->user();
+        $actor = ApiActor::resolve($request);
         $actorId = $actor !== null ? $actor::class.':'.$actor->getKey() : (string) $request->ip();
 
         Cache::put("api_idem:{$actorId}:{$scope}:{$key}", [

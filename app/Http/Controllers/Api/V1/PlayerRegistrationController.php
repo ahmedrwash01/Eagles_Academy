@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Api\V1\Actions\RegisterPlayerFromMobile;
+use App\Http\Api\V1\Support\ApiActor;
 use App\Http\Api\V1\Support\MobileUserPayload;
 use App\Modules\Players\Models\Guardian;
 use Illuminate\Http\JsonResponse;
@@ -14,7 +15,7 @@ final class PlayerRegistrationController
 {
     public function store(Request $request, RegisterPlayerFromMobile $registrar): JsonResponse
     {
-        $actor = $request->user();
+        $actor = ApiActor::resolve($request);
 
         if (! $actor instanceof Guardian) {
             return response()->json([

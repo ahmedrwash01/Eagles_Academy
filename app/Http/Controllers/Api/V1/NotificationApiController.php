@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Http\Api\V1\Support\ApiActor;
 use App\Modules\Notifications\Models\AppNotificationRecipient;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -13,7 +14,7 @@ final class NotificationApiController
 {
     public function index(Request $request): JsonResponse
     {
-        $actor = $request->user();
+        $actor = ApiActor::resolve($request);
         abort_if($actor === null, 401, __('Unauthenticated.'));
 
         $cutoff = now('Africa/Cairo')->subDays(60)->utc();
@@ -49,7 +50,7 @@ final class NotificationApiController
 
     public function markRead(Request $request): Response
     {
-        $actor = $request->user();
+        $actor = ApiActor::resolve($request);
         abort_if($actor === null, 401, __('Unauthenticated.'));
 
         $validated = $request->validate([

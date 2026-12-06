@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Http\Api\V1\Support\ApiActor;
 use App\Http\Api\V1\Support\ApiIdempotency;
 use App\Http\Api\V1\Support\PlayerAccess;
 use App\Modules\Billing\Actions\InitiatePayment;
@@ -170,7 +171,7 @@ final class PaymentController
 
         /** @var UploadedFile $file */
         $file = $request->file('proof');
-        $actor = $request->user();
+        $actor = ApiActor::resolve($request);
 
         try {
             $proof = $submitProof->execute(

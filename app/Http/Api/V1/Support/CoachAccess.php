@@ -12,7 +12,7 @@ final class CoachAccess
 {
     public static function resolveCoach(Request $request): Coach
     {
-        $actor = $request->user();
+        $actor = ApiActor::resolve($request);
         abort_if($actor === null, 401, __('Unauthenticated.'));
 
         if (! $actor instanceof User || ! $actor->is_active) {

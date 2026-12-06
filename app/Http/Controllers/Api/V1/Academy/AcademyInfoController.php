@@ -93,7 +93,7 @@ final class AcademyInfoController
 
         return response()->json([
             'data' => [
-                'name' => $section?->title ?: ($team?->name ?? 'First team'),
+                'name' => ($section !== null && $section->title !== '') ? $section->title : ($team !== null ? $team->name : 'First team'),
                 'staff' => $staff,
                 'squad' => $squad,
             ],
@@ -107,9 +107,9 @@ final class AcademyInfoController
             ->get()
             ->map(static fn (Pitch $pitch): array => [
                 'name' => $pitch->name,
-                'surface' => (string) ($pitch->surface?->value ?? ''),
-                'size' => (string) ($pitch->size?->value ?? ''),
-                'floodlights' => (bool) ($pitch->has_lighting ?? true),
+                'surface' => $pitch->surface->value,
+                'size' => $pitch->size->value,
+                'floodlights' => (bool) $pitch->has_lighting,
                 'image' => null,
             ])
             ->all();
@@ -178,11 +178,11 @@ final class AcademyInfoController
 
         return response()->json([
             'data' => [
-                'phones' => $section?->items->pluck('title')->filter()->values()->all() ?? [],
+                'phones' => $section !== null ? $section->items->pluck('title')->filter()->values()->all() : [],
                 'whatsapp' => $section?->cta_value,
                 'email' => null,
-                'address' => $section?->description ?? '',
-                'hours' => $section?->body ?? '',
+                'address' => $section !== null ? ($section->description ?? '') : '',
+                'hours' => $section !== null ? ($section->body ?? '') : '',
                 'socials' => $socials,
             ],
         ]);

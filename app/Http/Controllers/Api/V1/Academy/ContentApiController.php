@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1\Academy;
 
+use App\Http\Api\V1\Support\ApiActor;
 use App\Http\Api\V1\Support\ApiIdempotency;
 use App\Modules\Academy\Models\Competition;
 use App\Modules\Access\Models\User;
@@ -42,7 +43,9 @@ final class ContentApiController
             ->map(static fn (NewsPost $post): array => [
                 'id' => (string) $post->id,
                 'title' => $post->title,
-                'published_at' => ($post->published_at ?? $post->created_at)?->copy()->timezone('Africa/Cairo')->toIso8601String(),
+                'published_at' => $post->published_at !== null
+                    ? $post->published_at->copy()->timezone('Africa/Cairo')->toIso8601String()
+                    : null,
                 'image' => $post->image_path ? Storage::disk('public')->url($post->image_path) : null,
                 'body' => $post->body,
                 'tag' => $post->category->value,
@@ -77,7 +80,7 @@ final class ContentApiController
                     'details' => $trip->description,
                     'includes' => $trip->includes,
                     'price' => (float) $trip->price,
-                    'seats_left' => max(0, $trip->seats_total - (int) $trip->paid_registrations_count),
+                    'seats_left' => max(0, $trip->seats_total - (int) $trip->getAttribute('paid_registrations_count')),
                     'program' => $programLines,
                 ];
             })
@@ -107,14 +110,18 @@ final class ContentApiController
                 ? $competition->standings->whereIn('team_id', $teamIds)->first()
                 : $competition->standings->first();
 
+            $standingIndex = $standing !== null
+                ? $competition->standings->values()->search(static fn (CompetitionStanding $s): bool => $s->id === $standing->id)
+                : false;
+
             return [
                 'id' => (string) $competition->id,
                 'kind' => 'league',
                 'title' => $competition->name,
                 'subtitle' => $competition->season ?? '',
-                'rank' => $standing !== null ? (string) $standing->position : '-',
-                'points' => $standing?->points ?? 0,
-                'played' => $standing?->played ?? 0,
+                'rank' => $standingIndex !== false ? (string) (((int) $standingIndex) + 1) : '-',
+                'points' => $standing !== null ? $standing->points : 0,
+                'played' => $standing !== null ? $standing->played : 0,
             ];
         })->all();
 
@@ -134,7 +141,7 @@ final class ContentApiController
             'date' => $fixture->kickoff_at->copy()->timezone('Africa/Cairo')->toIso8601String(),
             'goals_for' => (int) ($fixture->our_score ?? 0),
             'goals_against' => (int) ($fixture->opponent_score ?? 0),
-            'competition' => $fixture->competition?->name ?? '',
+            'competition' => $fixture->competition !== null ? $fixture->competition->name : '',
         ])->all();
 
         $nextQuery = Fixture::withoutBranchScope()
@@ -173,7 +180,7 @@ final class ContentApiController
             'message' => ['required', 'string', 'min:10', 'max:2000'],
         ]);
 
-        $actor = $request->user();
+        $actor = ApiActor::resolve($request);
         $guardianId = null;
         $playerId = null;
         $branchId = 1;
@@ -182,7 +189,7 @@ final class ContentApiController
             $guardianId = $actor->id;
             $firstPlayer = $actor->players()->first();
             $playerId = $firstPlayer?->id;
-            $branchId = $firstPlayer?->branch_id ?? 1;
+            $branchId = $firstPlayer !== null ? $firstPlayer->branch_id : 1;
         } elseif ($actor instanceof Player) {
             $guardianId = $actor->guardian_id;
             $playerId = $actor->id;

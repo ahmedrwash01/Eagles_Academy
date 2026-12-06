@@ -79,7 +79,7 @@ final class PlayerAttendanceController
                 'present' => $present++,
                 'absent' => $absent++,
                 'excused' => $excused++,
-                'upcoming' => $upcoming++,
+                default => $upcoming++,
             };
 
             $records[] = [

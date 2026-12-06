@@ -13,7 +13,7 @@ final class PlayerAccess
 {
     public static function resolveOwnedPlayer(Request $request, string|int $playerId): Player
     {
-        $actor = $request->user();
+        $actor = ApiActor::resolve($request);
         abort_if($actor === null, 401, __('Unauthenticated.'));
 
         $player = Player::withoutBranchScope()

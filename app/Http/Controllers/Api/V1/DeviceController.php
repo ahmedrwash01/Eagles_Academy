@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Http\Api\V1\Support\ApiActor;
 use App\Models\Device;
 use App\Modules\Notifications\Models\DeviceToken;
 use Illuminate\Http\JsonResponse;
@@ -14,7 +15,7 @@ final class DeviceController
 {
     public function store(Request $request): JsonResponse
     {
-        $actor = $request->user();
+        $actor = ApiActor::resolve($request);
         abort_if($actor === null, 401, __('Unauthenticated.'));
 
         $validated = $request->validate([
@@ -57,7 +58,7 @@ final class DeviceController
 
     public function destroy(Request $request, string $token): Response
     {
-        $actor = $request->user();
+        $actor = ApiActor::resolve($request);
         abort_if($actor === null, 401, __('Unauthenticated.'));
 
         Device::query()

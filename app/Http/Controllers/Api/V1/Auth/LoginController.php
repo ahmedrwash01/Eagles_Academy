@@ -38,7 +38,7 @@ final class LoginController
         return match ($role) {
             'parent' => $this->loginParent($phone, $password),
             'player' => $this->loginPlayer($phone, $password),
-            'coach' => $this->loginCoach($phone, $password),
+            default => $this->loginCoach($phone, $password),
         };
     }
 

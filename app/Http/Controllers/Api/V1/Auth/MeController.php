@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1\Auth;
 
+use App\Http\Api\V1\Support\ApiActor;
 use App\Http\Api\V1\Support\MobileUserPayload;
 use App\Models\Device;
 use Illuminate\Http\JsonResponse;
@@ -16,13 +17,13 @@ final class MeController
     public function show(Request $request): JsonResponse
     {
         return response()->json([
-            'data' => MobileUserPayload::forAuthenticated($request->user()),
+            'data' => MobileUserPayload::forAuthenticated(ApiActor::resolve($request)),
         ]);
     }
 
     public function logout(Request $request): Response
     {
-        $actor = $request->user();
+        $actor = ApiActor::resolve($request);
 
         if ($actor !== null) {
             if ($request->filled('device_token')) {
@@ -33,9 +34,7 @@ final class MeController
                     ->delete();
             }
 
-            $token = method_exists($actor, 'currentAccessToken')
-                ? $actor->currentAccessToken()
-                : null;
+            $token = $actor->currentAccessToken();
 
             if ($token instanceof PersonalAccessToken) {
                 $token->delete();
