@@ -8,6 +8,7 @@ use App\Modules\Academy\Models\Branch;
 use App\Modules\Academy\Models\Team;
 use App\Modules\AcademyPages\Models\AcademyItem;
 use App\Modules\AcademyPages\Models\AcademySection;
+use App\Modules\Access\Models\User;
 use App\Modules\Billing\Database\Seeders\SubscriptionPlanSeeder;
 use App\Modules\Billing\Enums\PaymentAccountType;
 use App\Modules\Billing\Models\PaymentAccount;
@@ -195,8 +196,8 @@ final class PublicSiteDemoSeeder extends Seeder
         }
 
         // 5. Payment Accounts
-        $adminId = \App\Modules\Access\Models\User::query()->value('id')
-            ?? \App\Modules\Access\Models\User::factory()->create()->id;
+        $adminId = User::query()->value('id')
+            ?? User::factory()->create()->id;
         $accounts = [
             [
                 'type' => PaymentAccountType::Instapay,

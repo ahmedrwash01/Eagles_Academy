@@ -26,7 +26,7 @@ final class LoginController
         }
 
         $validated = $request->validate([
-            'phone' => ['required', 'string', new EgyptianMobile()],
+            'phone' => ['required', 'string', new EgyptianMobile],
             'password' => ['required', 'string'],
             'role' => ['required', 'in:parent,player,coach'],
         ]);

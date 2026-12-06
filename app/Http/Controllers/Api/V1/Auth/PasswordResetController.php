@@ -26,7 +26,7 @@ final class PasswordResetController
         }
 
         $validated = $request->validate([
-            'phone' => ['required', 'string', new EgyptianMobile()],
+            'phone' => ['required', 'string', new EgyptianMobile],
         ]);
 
         $phone = (string) $validated['phone'];
@@ -59,7 +59,7 @@ final class PasswordResetController
         }
 
         $validated = $request->validate([
-            'phone' => ['required', 'string', new EgyptianMobile()],
+            'phone' => ['required', 'string', new EgyptianMobile],
             'code' => ['required', 'string', 'digits:6'],
             'password' => ['required', 'string', 'min:6', 'max:100'],
         ]);

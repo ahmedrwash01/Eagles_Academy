@@ -29,7 +29,7 @@ final class RegisterController
             'parent_phone' => [
                 'required',
                 'string',
-                new EgyptianMobile(),
+                new EgyptianMobile,
                 Rule::unique('guardians', 'phone'),
             ],
             'password' => ['required', 'string', 'min:6', 'max:100'],

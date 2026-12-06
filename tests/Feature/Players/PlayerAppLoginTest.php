@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Modules\Access\Enums\PageKey;
 use App\Modules\Access\Models\User;
 use App\Modules\Players\Models\Player;
 use Illuminate\Foundation\Testing\RefreshDatabase;

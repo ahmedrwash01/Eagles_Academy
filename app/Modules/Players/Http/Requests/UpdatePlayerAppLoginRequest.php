@@ -38,7 +38,7 @@ final class UpdatePlayerAppLoginRequest extends FormRequest
                 'required_if:action,enable',
                 'nullable',
                 'string',
-                new EgyptianMobile(),
+                new EgyptianMobile,
                 Rule::unique('players', 'player_phone')->ignore($player?->id),
             ],
         ];

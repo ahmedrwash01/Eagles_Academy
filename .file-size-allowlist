@@ -5,3 +5,15 @@ config/session.php                                                          # La
 config/database.php                                                         # Laravel framework config with inline documentation
 app/Modules/Shared/Database/Seeders/DemoTournamentsTripsForumSeeder.php     # Local-only demo data fixture seeder
 app/Modules/Shared/Database/Seeders/DemoContentAndComplaintsSeeder.php      # Local-only demo data fixture seeder
+app/Http/Controllers/Api/V1/Academy/AcademyInfoController.php               # Consolidated public academy info API endpoints
+app/Http/Controllers/Api/V1/Academy/ContentApiController.php                # Consolidated academy content & complaints API endpoints
+app/Http/Controllers/Api/V1/Coach/CoachDashboardController.php              # Coach today, roster, and attendance API handlers
+app/Http/Controllers/Api/V1/PaymentController.php                           # Payment creation, repricing, and proof upload handlers
+app/Http/Controllers/Api/V1/PlayerHomeController.php                        # Aggregated mobile player home payload builder
+app/Modules/Lineup/Resources/views/components/pitch.blade.php               # Tactical pitch SVG markings, player nodes, and touch drag ghost
+app/Modules/Players/Models/Player.php                                       # Core player model with relations, scopes, and status helpers
+app/Services/PublicSiteDataService.php                                      # Public website multi-page database query aggregator
+tests/Feature/Api/V1/MobileAuthAndConfigTest.php                            # End-to-end API auth & config feature test suite
+tests/Feature/Api/V1/MobilePhase2Test.php                                   # End-to-end API payments & subscriptions feature test suite
+tests/Feature/Api/V1/MobilePhase3Test.php                                   # End-to-end API coach & schedule feature test suite
+tests/Feature/Api/V1/MobilePhase4And5Test.php                               # End-to-end API content & notifications feature test suite

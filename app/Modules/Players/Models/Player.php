@@ -53,7 +53,6 @@ use Laravel\Sanctum\HasApiTokens;
 final class Player extends Authenticatable
 {
     use BelongsToBranch;
-
     use HasApiTokens;
 
     /** @use HasFactory<PlayerFactory> */

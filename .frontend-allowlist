@@ -9,3 +9,10 @@ app/Modules/Notifications/Resources/views/partials/log-table.blade.php          
 app/Modules/PrivateBookings/Resources/views/partials/active-packages.blade.php  # Dynamic progress bar width
 app/Modules/Shared/Resources/views/components/ui/bar-chart.blade.php            # Dynamic bar height percentage
 app/Modules/Shared/Resources/views/components/ui/progress-bar.blade.php         # Dynamic progress width percentage
+resources/views/public/layout.blade.php                                         # Public marketing site layout with brand palette
+resources/views/public/home.blade.php                                           # Public landing page matching brand design
+resources/views/public/about.blade.php                                          # Public about page matching brand design
+resources/views/public/programs.blade.php                                       # Public programs & pricing page matching brand design
+resources/views/public/news.blade.php                                           # Public news & achievements page matching brand design
+resources/views/public/register.blade.php                                       # Public registration & contact page matching brand design
+resources/views/public/policy.blade.php                                         # Public legal & policy pages matching brand design
