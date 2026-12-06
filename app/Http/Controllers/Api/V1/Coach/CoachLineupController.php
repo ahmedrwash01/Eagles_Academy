@@ -129,7 +129,7 @@ final class CoachLineupController
 
         return [
             'match_id' => (string) $fixture->id,
-            'title' => ($fixture->team?->name ?? 'Al-Nosour').' × '.($fixture->opponent ?? ''),
+            'title' => ($fixture->team !== null ? $fixture->team->name : 'Al-Nosour').' × '.($fixture->opponent ?? ''),
             'subtitle' => $fixture->kickoff_at->copy()->timezone('Africa/Cairo')->locale(app()->getLocale())->translatedFormat('l j M · h:i A').($fixture->pitch ? ' · '.$fixture->pitch->name : ''),
             'formation' => $fixture->formation,
             'starters' => $starters,
