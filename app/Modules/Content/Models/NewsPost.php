@@ -29,6 +29,7 @@ use Illuminate\Support\Facades\Storage;
  * @property string|null $image_path
  * @property NewsStatus $status
  * @property Carbon|null $published_at
+ * @property Carbon|null $created_at
  * @property bool $notify_on_publish
  * @property Carbon|null $notified_at
  * @property int $views_count

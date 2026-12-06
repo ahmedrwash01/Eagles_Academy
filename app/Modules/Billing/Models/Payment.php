@@ -33,6 +33,7 @@ use Illuminate\Support\Carbon;
  * @property PaymentStatus $status
  * @property PaymentSource $source
  * @property Carbon|null $paid_at
+ * @property Carbon|null $created_at
  * @property Carbon|null $submitted_at
  * @property Carbon|null $expires_at
  * @property Carbon|null $refunded_at

@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Api\V1\Support\PlayerAccess;
+use App\Modules\Academy\Models\Competition;
 use App\Modules\Attendance\Enums\AttendanceStatus;
 use App\Modules\Attendance\Models\AttendanceRecord;
-use App\Modules\Players\Enums\KitStatus;
+use App\Modules\Players\Models\KitDelivery;
 use App\Modules\Players\Models\PlayerTransfer;
 use App\Modules\Players\Support\PlayerAge;
 use App\Modules\Ratings\Models\Rating;
-use App\Modules\Tournaments\Models\Competition;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -24,7 +24,7 @@ final class PlayerProfileController
 
         $kitTotal = $player->kitDeliveries->count();
         $kitReceived = $kitTotal > 0
-            && $player->kitDeliveries->every(static fn ($k): bool => $k->status === KitStatus::Received);
+            && $player->kitDeliveries->every(static fn (KitDelivery $k): bool => $k->delivered_at !== null);
 
         $sessionsAttended = AttendanceRecord::query()
             ->where('player_id', $player->id)
@@ -37,7 +37,7 @@ final class PlayerProfileController
             ->value('average');
 
         $tournamentsCount = $player->team_id !== null
-            ? Competition::query()->where('team_id', $player->team_id)->count()
+            ? Competition::query()->whereHas('teams', static fn ($q) => $q->where('teams.id', $player->team_id))->count()
             : 0;
 
         $transfers = $player->transfers

@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Modules\Academy\Models\Branch;
 use App\Modules\Academy\Models\Team;
+use App\Modules\AcademyPages\Models\AcademyItem;
 use App\Modules\AcademyPages\Models\AcademySection;
 use App\Modules\Billing\Models\PaymentAccount;
 use App\Modules\Billing\Models\SubscriptionPlan;
@@ -48,11 +49,10 @@ final class PublicSiteDataService
         $primaryBranch = $branches->first();
 
         $contactSection = $sections->get('contact_numbers');
-        $contactItems = $contactSection?->items ?? collect();
+        $contactItems = $contactSection !== null ? $contactSection->items : collect();
 
         $phone = $this->findContactValue($contactItems, ['phone', 'mobile', 'هاتف', 'تليفون', 'موبايل'])
-            ?? $primaryBranch?->phone
-            ?? '';
+            ?? ($primaryBranch !== null ? ($primaryBranch->phone ?? '') : '');
 
         $whatsapp = $this->findContactValue($contactItems, ['whatsapp', 'واتساب'])
             ?? $phone;
@@ -61,8 +61,7 @@ final class PublicSiteDataService
             ?? 'info@eaglesacademy.eg';
 
         $address = $this->findContactValue($contactItems, ['address', 'location', 'عنوان', 'موقع'])
-            ?? $primaryBranch?->name
-            ?? '';
+            ?? ($primaryBranch !== null ? $primaryBranch->name : '');
 
         $workingHours = $this->findContactValue($contactItems, ['hours', 'schedule', 'مواعيد', 'ساعات'])
             ?? '';
@@ -86,7 +85,7 @@ final class PublicSiteDataService
                 'working_hours' => $workingHours,
                 'items' => $contactItems,
             ],
-            'socials' => $sections->get('our_pages')?->items ?? collect(),
+            'socials' => $this->sectionItems($sections, 'our_pages'),
             'appLinks' => [
                 'app_store' => $appStoreUrl,
                 'google_play' => $playStoreUrl,
@@ -151,10 +150,10 @@ final class PublicSiteDataService
             ->limit(3)
             ->get();
 
-        $achievements = $sections->get('achievements')?->items ?? collect();
-        $sponsors = $sections->get('sponsors')?->items ?? collect();
-        $partners = $sections->get('partners')?->items ?? collect();
-        $faqItems = $sections->get('faq')?->items ?? collect();
+        $achievements = $this->sectionItems($sections, 'achievements');
+        $sponsors = $this->sectionItems($sections, 'sponsors');
+        $partners = $this->sectionItems($sections, 'partners');
+        $faqItems = $this->sectionItems($sections, 'faq');
 
         return array_merge($shared, [
             'stats' => [
@@ -202,7 +201,7 @@ final class PublicSiteDataService
             ->orderBy('id')
             ->get();
 
-        $achievementsCount = ($sections->get('achievements')?->items ?? collect())->count();
+        $achievementsCount = $this->sectionItems($sections, 'achievements')->count();
 
         return array_merge($shared, [
             'stats' => [
@@ -332,7 +331,7 @@ final class PublicSiteDataService
             : $allPublished;
 
         $featured = $allPublished->first();
-        $achievements = $sections->get('achievements')?->items ?? collect();
+        $achievements = $this->sectionItems($sections, 'achievements');
 
         return array_merge($shared, [
             'featuredNews' => $featured,
@@ -381,6 +380,17 @@ final class PublicSiteDataService
         return array_merge($shared, [
             'policySection' => $section,
         ]);
+    }
+
+    /**
+     * @param  Collection<string, AcademySection>  $sections
+     * @return Collection<int, AcademyItem>
+     */
+    private function sectionItems(Collection $sections, string $key): Collection
+    {
+        $section = $sections->get($key);
+
+        return $section !== null ? $section->items : collect();
     }
 
     /**

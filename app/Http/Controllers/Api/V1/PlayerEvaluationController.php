@@ -46,11 +46,11 @@ final class PlayerEvaluationController
         $showNote = $settings->bool(SettingKey::RatingsShowCoachNote);
 
         $skills = $latest->scores
-            ->sortBy(static fn (RatingScore $s): int => $s->criterion?->sort_order ?? 0)
+            ->sortBy(static fn (RatingScore $s): int => $s->criterion !== null ? $s->criterion->sort_order : 0)
             ->values()
             ->map(static fn (RatingScore $s): array => [
                 'key' => (string) $s->criterion_id,
-                'name' => $s->criterion?->name ?? '',
+                'name' => $s->criterion !== null ? $s->criterion->name : '',
                 'score' => (float) $s->score,
             ])
             ->all();
@@ -69,7 +69,7 @@ final class PlayerEvaluationController
                 'period' => $latest->period->locale(app()->getLocale())->translatedFormat('F Y'),
                 'overall' => round((float) $latest->average, 1),
                 'previous' => $previous !== null ? round((float) $previous->average, 1) : null,
-                'coach' => $latest->coach?->name ?? $player->team?->coach?->name,
+                'coach' => $latest->coach !== null ? $latest->coach->name : $player->team?->coach?->name,
                 'note' => $showNote ? $latest->note : null,
                 'skills' => $skills,
                 'trend' => $trend,

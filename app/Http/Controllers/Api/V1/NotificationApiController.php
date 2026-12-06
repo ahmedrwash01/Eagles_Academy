@@ -9,6 +9,7 @@ use App\Modules\Notifications\Models\AppNotificationRecipient;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Carbon;
 
 final class NotificationApiController
 {
@@ -28,22 +29,21 @@ final class NotificationApiController
             ->orderByDesc('id')
             ->get();
 
-        $data = $recipients->map(static function (AppNotificationRecipient $recipient): ?array {
+        $data = $recipients->map(static function (AppNotificationRecipient $recipient): array {
             $notification = $recipient->notification;
-            if ($notification === null) {
-                return null;
-            }
+            /** @var Carbon|null $sentAt */
+            $sentAt = $notification->sent_at ?? $recipient->getAttribute('created_at');
 
             return [
                 'id' => (string) $recipient->id,
                 'type' => $notification->type->value,
                 'title' => $notification->title,
                 'body' => $notification->body,
-                'created_at' => ($notification->sent_at ?? $recipient->created_at)?->copy()->timezone('Africa/Cairo')->toIso8601String(),
+                'created_at' => $sentAt?->copy()->timezone('Africa/Cairo')->toIso8601String(),
                 'read' => $recipient->read_at !== null,
                 'route' => $notification->target_value,
             ];
-        })->filter()->values()->all();
+        })->values()->all();
 
         return response()->json(['data' => $data]);
     }

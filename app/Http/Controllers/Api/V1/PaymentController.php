@@ -118,7 +118,7 @@ final class PaymentController
                     $initiatePayment,
                     $recordPayment,
                 ),
-                'trip' => $this->handleTripPayment(
+                default => $this->handleTripPayment(
                     $player,
                     $reference,
                     $clientAmount,

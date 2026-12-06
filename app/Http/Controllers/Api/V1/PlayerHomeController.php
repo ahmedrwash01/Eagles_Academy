@@ -51,9 +51,9 @@ final class PlayerHomeController
                 $nextSession = [
                     'id' => (string) $session->id,
                     'title' => match ($session->type) {
-                        SessionType::Team => $session->team?->name ?? 'Training',
+                        SessionType::Team => $session->team !== null ? $session->team->name : 'Training',
+                        SessionType::Goalkeepers => app()->getLocale() === 'en' ? 'Goalkeepers' : 'حراس المرمى',
                         SessionType::Private => app()->getLocale() === 'en' ? 'Private training' : 'تدريب خاص',
-                        SessionType::Fixture => app()->getLocale() === 'en' ? 'Match' : 'مباراة',
                     },
                     'start' => $session->starts_at->copy()->timezone('Africa/Cairo')->toIso8601String(),
                     'duration_minutes' => (int) $session->starts_at->diffInMinutes($session->ends_at),
@@ -61,9 +61,8 @@ final class PlayerHomeController
                     'coach' => $session->coach?->name,
                     'team' => $session->team?->name,
                     'type' => match ($session->type) {
-                        SessionType::Team => 'training',
+                        SessionType::Team, SessionType::Goalkeepers => 'training',
                         SessionType::Private => 'private',
-                        SessionType::Fixture => 'match',
                     },
                     'attendance' => 'upcoming',
                 ];
@@ -105,7 +104,7 @@ final class PlayerHomeController
         if ($latestSub !== null) {
             $isPaid = $latestSub->status === SubscriptionStatus::Paid;
             $subscriptionPayload = [
-                'plan' => $latestSub->plan?->code ?? 'monthly',
+                'plan' => $latestSub->plan !== null ? $latestSub->plan->code : 'monthly',
                 'paid' => $isPaid,
                 'due_date' => ($isPaid ? $latestSub->period_end->copy()->addDay() : $latestSub->due_on)
                     ->startOfDay()

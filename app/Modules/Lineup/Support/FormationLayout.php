@@ -20,7 +20,7 @@ final class FormationLayout
 
         $enum = Formation::tryFrom($formation);
         $db = LineupFormation::activeList()->firstWhere('name', $formation);
-        if ($db !== null && is_array($db->line_counts) && $db->line_counts !== []) {
+        if ($db !== null && $db->line_counts !== []) {
             return self::slotsFromCounts(array_map('intval', $db->line_counts));
         }
 

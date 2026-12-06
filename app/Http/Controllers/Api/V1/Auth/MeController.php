@@ -10,7 +10,6 @@ use App\Models\Device;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Laravel\Sanctum\PersonalAccessToken;
 
 final class MeController
 {
@@ -34,11 +33,7 @@ final class MeController
                     ->delete();
             }
 
-            $token = $actor->currentAccessToken();
-
-            if ($token instanceof PersonalAccessToken) {
-                $token->delete();
-            }
+            $actor->currentAccessToken()->delete();
         }
 
         return response()->noContent();

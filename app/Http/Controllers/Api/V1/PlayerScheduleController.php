@@ -69,9 +69,9 @@ final class PlayerScheduleController
             return [
                 'id' => (string) $session->id,
                 'title' => match ($session->type) {
-                    SessionType::Team => $session->team?->name ?? ($isEn ? 'Team training' : 'تدريب الفريق'),
+                    SessionType::Team => $session->team !== null ? $session->team->name : ($isEn ? 'Team training' : 'تدريب الفريق'),
+                    SessionType::Goalkeepers => $isEn ? 'Goalkeepers' : 'حراس المرمى',
                     SessionType::Private => $isEn ? 'Private training' : 'تدريب خاص',
-                    SessionType::Fixture => $isEn ? 'Match' : 'مباراة',
                 },
                 'start' => $session->starts_at->copy()->timezone('Africa/Cairo')->toIso8601String(),
                 'duration_minutes' => (int) $session->starts_at->diffInMinutes($session->ends_at),
@@ -79,11 +79,10 @@ final class PlayerScheduleController
                 'coach' => $session->coach?->name,
                 'team' => $session->team?->name,
                 'type' => match ($session->type) {
-                    SessionType::Team => 'training',
+                    SessionType::Team, SessionType::Goalkeepers => 'training',
                     SessionType::Private => 'private',
-                    SessionType::Fixture => 'match',
                 },
-                'attendance' => $status?->value ?? 'upcoming',
+                'attendance' => $status !== null ? $status->value : 'upcoming',
             ];
         })->all();
 

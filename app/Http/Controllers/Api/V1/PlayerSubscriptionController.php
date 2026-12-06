@@ -47,7 +47,7 @@ final class PlayerSubscriptionController
         if ($latestSub !== null) {
             $isPaid = $latestSub->status === SubscriptionStatus::Paid;
             $statusPayload = [
-                'plan' => $latestSub->plan?->code ?? 'monthly',
+                'plan' => $latestSub->plan !== null ? $latestSub->plan->code : 'monthly',
                 'paid' => $isPaid,
                 'due_date' => ($isPaid ? $latestSub->period_end->copy()->addDay() : $latestSub->due_on)
                     ->startOfDay()

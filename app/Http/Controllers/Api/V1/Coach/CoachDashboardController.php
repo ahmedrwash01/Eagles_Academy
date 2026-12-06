@@ -87,11 +87,11 @@ final class CoachDashboardController
                 ],
                 'sessions' => $sessions->map(static fn (TrainingSession $session): array => [
                     'id' => (string) $session->id,
-                    'team' => $session->team?->name ?? ($isEn ? 'Private' : 'تدريب خاص'),
+                    'team' => $session->team !== null ? $session->team->name : ($isEn ? 'Private' : 'تدريب خاص'),
                     'title' => match ($session->type) {
-                        SessionType::Team => $session->team?->name ?? ($isEn ? 'Training' : 'تدريب'),
+                        SessionType::Team => $session->team !== null ? $session->team->name : ($isEn ? 'Training' : 'تدريب'),
+                        SessionType::Goalkeepers => $isEn ? 'Goalkeepers' : 'حراس المرمى',
                         SessionType::Private => $isEn ? 'Private training' : 'تدريب خاص',
-                        SessionType::Fixture => $isEn ? 'Match' : 'مباراة',
                     },
                     'start' => $session->starts_at->copy()->timezone('Africa/Cairo')->toIso8601String(),
                     'pitch' => $session->pitch?->name,
@@ -101,7 +101,7 @@ final class CoachDashboardController
                 ])->all(),
                 'next_match' => $nextMatch === null ? null : [
                     'id' => (string) $nextMatch->id,
-                    'title' => ($nextMatch->team?->name ?? 'Al-Nosour').' × '.($nextMatch->opponent ?? ''),
+                    'title' => ($nextMatch->team !== null ? $nextMatch->team->name : 'Al-Nosour').' × '.($nextMatch->opponent ?? ''),
                     'date' => $nextMatch->kickoff_at->copy()->timezone('Africa/Cairo')->toIso8601String(),
                     'lineup_published' => $nextMatch->lineup_status === LineupStatus::Published,
                 ],
@@ -152,11 +152,11 @@ final class CoachDashboardController
             'data' => [
                 'session' => [
                     'id' => (string) $session->id,
-                    'team' => $session->team?->name ?? ($isEn ? 'Private' : 'تدريب خاص'),
+                    'team' => $session->team !== null ? $session->team->name : ($isEn ? 'Private' : 'تدريب خاص'),
                     'title' => match ($session->type) {
-                        SessionType::Team => $session->team?->name ?? ($isEn ? 'Training' : 'تدريب'),
+                        SessionType::Team => $session->team !== null ? $session->team->name : ($isEn ? 'Training' : 'تدريب'),
+                        SessionType::Goalkeepers => $isEn ? 'Goalkeepers' : 'حراس المرمى',
                         SessionType::Private => $isEn ? 'Private training' : 'تدريب خاص',
-                        SessionType::Fixture => $isEn ? 'Match' : 'مباراة',
                     },
                     'pitch' => $session->pitch?->name,
                 ],

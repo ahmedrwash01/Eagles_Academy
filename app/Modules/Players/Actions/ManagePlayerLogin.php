@@ -31,9 +31,7 @@ final class ManagePlayerLogin
             'can_login' => false,
         ])->save();
 
-        if (method_exists($player, 'tokens')) {
-            $player->tokens()->delete();
-        }
+        $player->tokens()->delete();
     }
 
     public function resetPassword(Player $player): string
@@ -45,9 +43,7 @@ final class ManagePlayerLogin
             'player_must_change_password' => true,
         ])->save();
 
-        if (method_exists($player, 'tokens')) {
-            $player->tokens()->delete();
-        }
+        $player->tokens()->delete();
 
         return $plain;
     }
