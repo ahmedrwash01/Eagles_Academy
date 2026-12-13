@@ -11,6 +11,7 @@ use App\Modules\Access\Models\User;
 use App\Modules\Lineup\Enums\Formation;
 use App\Modules\Lineup\Models\FixtureLineupPlayer;
 use App\Modules\Players\Enums\PlayerStatus;
+use App\Modules\Players\Enums\Position;
 use App\Modules\Players\Enums\RegistrationSource;
 use App\Modules\Players\Models\Guardian;
 use App\Modules\Players\Models\Player;
@@ -67,7 +68,23 @@ final class FixturesAndLineupSeeder extends Seeder
             'حمزة مصطفى', 'سيف الدين خالد', 'مالك إبراهيم', 'أنس محمد', 'آدم شريف',
             'ياسين عمرو', 'بلال هاني', 'تيمور سامح', 'راشد أيمن', 'معاذ ناصر',
         ];
-        $positions = ['GK', 'CB', 'CB', 'RB', 'LB', 'CDM', 'CM', 'CAM', 'RW', 'LW', 'ST', 'CB', 'CM', 'LW', 'ST'];
+        $positions = [
+            Position::Goalkeeper,
+            Position::Defender,
+            Position::Defender,
+            Position::Defender,
+            Position::Defender,
+            Position::Midfielder,
+            Position::Midfielder,
+            Position::Midfielder,
+            Position::Winger,
+            Position::Winger,
+            Position::Striker,
+            Position::Defender,
+            Position::Midfielder,
+            Position::Winger,
+            Position::Striker,
+        ];
 
         foreach ($teams->take(4) as $team) {
             $existingCount = Player::withoutGlobalScopes()
