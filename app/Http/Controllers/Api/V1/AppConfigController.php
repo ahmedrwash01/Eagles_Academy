@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Modules\AcademyPages\Models\AcademyItem;
+use App\Modules\AcademyPages\Models\AcademySection;
 use App\Modules\Ratings\Models\RatingCriterion;
 use App\Modules\Settings\Enums\SettingKey;
 use App\Modules\Settings\Services\AppConfigRepository;
@@ -67,14 +69,38 @@ final class AppConfigController
             ])
             ->all();
 
+        $headerSection = AcademySection::query()
+            ->with(['items' => static fn ($q) => $q->orderBy('sort_order')->orderBy('id')])
+            ->where('key', 'header')
+            ->first();
+
+        $academyName = $headerSection !== null
+            ? $pick($headerSection->title_ar, $headerSection->title_en)
+            : null;
+
+        $headerValues = $headerSection !== null
+            ? $headerSection->items
+                ->map(static fn (AcademyItem $item): ?string => $pick($item->title_ar, $item->title_en))
+                ->filter(static fn (?string $v): bool => $v !== null && trim($v) !== '')
+                ->values()
+                ->all()
+            : [];
+
+        $logoPath = (string) config('academy.logo_path', 'images/logo.png');
+        $logoUrl = is_file(public_path($logoPath))
+            ? asset($logoPath)
+            : $raw['splash']['image_url'];
+
         return response()->json([
             'data' => [
                 'academy' => [
-                    'name' => $isEn ? 'Al-Nosour Football Academy' : 'أكاديمية النسور لكرة القدم',
-                    'logo' => null,
-                    'values' => $isEn
-                        ? ['Excellence', 'Ambition', 'Respect', 'Discipline']
-                        : ['التميز', 'الطموح', 'الاحترام', 'الانضباط'],
+                    'name' => $academyName ?? ($isEn ? 'Al-Nosour Football Academy' : 'أكاديمية النسور لكرة القدم'),
+                    'logo' => $logoUrl,
+                    'values' => $headerValues !== []
+                        ? $headerValues
+                        : ($isEn
+                            ? ['Excellence', 'Ambition', 'Respect', 'Discipline']
+                            : ['التميز', 'الطموح', 'الاحترام', 'الانضباط']),
                 ],
                 'welcome' => [
                     'image' => $raw['splash']['image_url'],
