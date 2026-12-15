@@ -13,20 +13,31 @@
 @endphp
 
 <x-layout::app :title="__('access::messages.title')">
-  <div x-data="{
-    createOpen: false,
-    editUser: null,
-    pagesUser: null,
-    activityUrl: null,
-    activityHtml: '',
-    templates: @js($templatesMap),
-    pageMeta: @js($pageMeta),
-    grantable: @js($grantablePages),
-    loadActivity(url) {
-      this.activityUrl = url;
-      fetch(url + '?partial=1').then(r => r.text()).then(html => { this.activityHtml = html; });
-    }
-  }" class="space-y-6">
+  <div
+    data-templates="{{ json_encode($templatesMap) }}"
+    data-page-meta="{{ json_encode($pageMeta) }}"
+    data-grantable="{{ json_encode($grantablePages) }}"
+    x-data="{
+      createOpen: false,
+      editUser: null,
+      pagesUser: null,
+      activityUrl: null,
+      activityHtml: '',
+      templates: {},
+      pageMeta: {},
+      grantable: [],
+      init() {
+        this.templates = JSON.parse(this.$el.dataset.templates || '{}');
+        this.pageMeta = JSON.parse(this.$el.dataset.pageMeta || '{}');
+        this.grantable = JSON.parse(this.$el.dataset.grantable || '[]');
+      },
+      loadActivity(url) {
+        this.activityUrl = url;
+        fetch(url + '?partial=1').then(r => r.text()).then(html => { this.activityHtml = html; });
+      }
+    }"
+    class="space-y-6"
+  >
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
         <h1 class="text-2xl font-bold text-content">{{ __('access::messages.title') }}</h1>

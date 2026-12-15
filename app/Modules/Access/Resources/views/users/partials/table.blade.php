@@ -57,12 +57,12 @@
                 {{ __('access::messages.activity') }}
               </x-ui::button>
               @if ($policy->canEdit($actor, $user))
-                <x-ui::button type="button" size="sm" variant="outline" @click='editUser = @json($userPayload)'>
+                <x-ui::button type="button" size="sm" variant="outline" :data-user="json_encode($userPayload)" x-on:click="editUser = JSON.parse($el.dataset.user)">
                   {{ __('access::messages.edit_user') }}
                 </x-ui::button>
               @endif
               @if ($policy->canEditPages($actor, $user))
-                <x-ui::button type="button" size="sm" variant="outline" @click='pagesUser = @json($userPayload)'>
+                <x-ui::button type="button" size="sm" variant="outline" :data-user="json_encode($userPayload)" x-on:click="pagesUser = JSON.parse($el.dataset.user)">
                   {{ __('access::messages.edit_pages') }}
                 </x-ui::button>
               @endif

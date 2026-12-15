@@ -8,6 +8,7 @@ return [
         'description' => 'قبل الاستحقاق وفي يوم الاستحقاق — إلى ولي الأمر',
         'body_before' => 'اشتراك :player بقيمة :amount ج.م مستحق بتاريخ :date.',
         'body_today' => 'اشتراك :player بقيمة :amount ج.م مستحق اليوم (:date).',
+        'body' => 'اشتراك :player بقيمة :amount ج.م مستحق بتاريخ :date.',
     ],
     'payment_late' => [
         'title' => 'تأخر سداد الاشتراك',
@@ -24,6 +25,7 @@ return [
         'description' => 'عند تسجيل غياب اللاعب — إلى ولي الأمر',
         'body_absent' => 'تم تسجيل غياب :player عن الحصة التدريبية.',
         'body_excused' => 'تم تسجيل غياب بعذر للاعب :player عن الحصة التدريبية.',
+        'body' => 'تم تسجيل غياب :player عن الحصة التدريبية.',
     ],
     'rating' => [
         'title' => 'تقييم فني جديد',
@@ -66,6 +68,7 @@ return [
         'description' => 'عند تعديل أو إلغاء حصة أو مباراة',
         'body_rescheduled' => 'تم تعديل موعد :team إلى :date.',
         'body_cancelled' => 'تم إلغاء موعد :team المقرر في :date.',
+        'body' => 'تم تحديث موعد :team بتاريخ :date.',
     ],
     'booking_confirmed' => ['title' => 'تأكيد التدريب الخاص', 'description' => 'عند تأكيد الحجز', 'body' => 'تم تأكيد تدريب :player مع الكابتن :coach.'],
     'booking_coach_changed' => ['title' => 'تغيير مدرب التدريب الخاص', 'description' => 'عند تغيير المدرب', 'body' => 'تم تعيين الكابتن :coach لتدريب :player.'],
@@ -75,4 +78,7 @@ return [
     'trip_cancelled' => ['title' => 'إلغاء الرحلة', 'description' => 'عند إلغاء رحلة', 'body' => 'تم إلغاء :trip.'],
     'attendance_overdue' => ['title' => 'تأخر تسجيل الحضور', 'description' => 'تنبيه للمدرب', 'body' => 'يرجى تسجيل حضور الحصة يا كابتن :coach.'],
     'rating_reminder' => ['title' => 'تذكير بالتقييم الشهري', 'description' => 'تذكير للمدرب', 'body' => 'يرجى استكمال تقييمات شهر :period يا كابتن :coach.'],
+    'payment_expired' => ['title' => 'انتهاء مهلة الدفع', 'description' => 'عند انتهاء مهلة سداد دفعة معلقة — إلى ولي الأمر', 'body' => 'انتهت مهلة سداد الدفعة بقيمة :amount ج.م للاعب :player.'],
+    'payment_proof_rejected' => ['title' => 'رفض إيصال الدفع', 'description' => 'عند رفض إيصال التحويل — إلى ولي الأمر', 'body' => 'تعذر قبول إيصال الدفع المرفق للاعب :player، يرجى إعادة الرفع.'],
+    'proof_review_overdue' => ['title' => 'تأخر مراجعة الإيصالات', 'description' => 'تنبيه للإدارة عند تأخر مراجعة إيصالات الدفع', 'body' => 'يوجد :count إيصال دفع بانتظار المراجعة.'],
 ];

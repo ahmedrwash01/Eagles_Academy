@@ -15,7 +15,7 @@ final class NextCompetitionMatch
             ->where('competition_id', $competition->id)
             ->whereNull('cancelled_at')
             ->where('kickoff_at', '>=', now())
-            ->with(['team:id,name_ar,name_en', 'pitch:id,name_ar,name_en'])
+            ->with(['team:id,name_ar,name_en', 'opponentTeam:id,name_ar,name_en', 'pitch:id,name_ar,name_en'])
             ->orderBy('kickoff_at')
             ->first();
     }

@@ -47,7 +47,8 @@
                   <button
                     type="button"
                     class="font-semibold text-brand hover:underline cursor-pointer"
-                    x-on:click="certUrl = @js(route('players.health-certificate.show', $player)); $dispatch('open-modal', 'health-cert-modal')"
+                    data-url="{{ route('players.health-certificate.show', $player) }}"
+                    x-on:click="certUrl = $el.dataset.url; $dispatch('open-modal', 'health-cert-modal')"
                   >
                     {{ __('dashboard::messages.pending.view_photo') }}
                   </button>
@@ -71,14 +72,18 @@
               <x-ui::button
                 variant="primary"
                 size="sm"
-                x-on:click="activateUrl = @js(route('players.activate', $player)); playerName = @js($player->name); $dispatch('open-modal', 'activate-player-modal')"
+                :data-url="route('players.activate', $player)"
+                :data-name="$player->name"
+                x-on:click="activateUrl = $el.dataset.url; playerName = $el.dataset.name; $dispatch('open-modal', 'activate-player-modal')"
               >
                 {{ __('dashboard::messages.pending.activate') }}
               </x-ui::button>
               <x-ui::button
                 variant="danger-outline"
                 size="sm"
-                x-on:click="rejectUrl = @js(route('players.reject', $player)); playerName = @js($player->name); $dispatch('open-modal', 'reject-player-modal')"
+                :data-url="route('players.reject', $player)"
+                :data-name="$player->name"
+                x-on:click="rejectUrl = $el.dataset.url; playerName = $el.dataset.name; $dispatch('open-modal', 'reject-player-modal')"
               >
                 {{ __('dashboard::messages.pending.reject') }}
               </x-ui::button>

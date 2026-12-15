@@ -15,7 +15,7 @@ final class CompetitionResults
     {
         return Fixture::withoutBranchScope()
             ->where('competition_id', $competition->id)
-            ->with(['team:id,name_ar,name_en', 'pitch:id,name_ar,name_en'])
+            ->with(['team:id,name_ar,name_en', 'opponentTeam:id,name_ar,name_en', 'pitch:id,name_ar,name_en'])
             ->orderByDesc('kickoff_at')
             ->get();
     }

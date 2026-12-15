@@ -6,6 +6,7 @@ return [
     'close' => 'Close',
     'cancel' => 'Cancel',
     'save' => 'Save',
+    'delete' => 'Delete',
     'confirm' => 'Confirm',
     'select_placeholder' => 'Select...',
     'pagination_summary' => 'Showing :from-:to of :total',

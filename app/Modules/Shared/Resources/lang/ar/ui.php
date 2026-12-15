@@ -6,6 +6,7 @@ return [
     'close' => 'إغلاق',
     'cancel' => 'إلغاء',
     'save' => 'حفظ',
+    'delete' => 'حذف',
     'confirm' => 'تأكيد',
     'select_placeholder' => 'اختر...',
     'pagination_summary' => 'عرض :from-:to من :total',

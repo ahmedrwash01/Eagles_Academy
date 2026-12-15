@@ -55,7 +55,7 @@ final class PrivateBookingsPageController
                 $suggestedSlots = $suggester->suggest($selectedBooking, $previewCoach);
             }
             $coaches = $coachAvailability->forBooking($selectedBooking, $suggestedSlots);
-            $pitches = Pitch::query()->orderBy('name')->get(['id', 'name']);
+            $pitches = Pitch::query()->orderBy('name_ar')->get(['id', 'name_ar', 'name_en']);
         }
 
         return view('private-bookings::index', [

@@ -8,6 +8,7 @@ return [
         'description' => 'Before and on due date — to guardian',
         'body_before' => ':player subscription (:amount EGP) is due on :date.',
         'body_today' => ':player subscription (:amount EGP) is due today (:date).',
+        'body' => ':player subscription (:amount EGP) is due on :date.',
     ],
     'payment_late' => [
         'title' => 'Payment delay',
@@ -24,6 +25,7 @@ return [
         'description' => 'When marked absent — to guardian',
         'body_absent' => ':player was marked absent from training.',
         'body_excused' => ':player was marked excused absent from training.',
+        'body' => ':player was marked absent from training.',
     ],
     'rating' => [
         'title' => 'New technical rating',
@@ -66,6 +68,7 @@ return [
         'description' => 'When a session or match changes',
         'body_rescheduled' => ':team session rescheduled to :date.',
         'body_cancelled' => ':team session on :date has been cancelled.',
+        'body' => ':team schedule updated for :date.',
     ],
     'booking_confirmed' => ['title' => 'Private training confirmed', 'description' => 'When booking is confirmed', 'body' => 'Private training for :player with Coach :coach is confirmed.'],
     'booking_coach_changed' => ['title' => 'Private coach changed', 'description' => 'When coach changes', 'body' => 'Coach :coach is now assigned to :player private training.'],
@@ -75,4 +78,7 @@ return [
     'trip_cancelled' => ['title' => 'Trip cancelled', 'description' => 'When trip is cancelled', 'body' => ':trip has been cancelled.'],
     'attendance_overdue' => ['title' => 'Attendance overdue', 'description' => 'Reminder to coach', 'body' => 'Please record attendance, Coach :coach.'],
     'rating_reminder' => ['title' => 'Monthly rating reminder', 'description' => 'Reminder to coach', 'body' => 'Please complete ratings for :period, Coach :coach.'],
+    'payment_expired' => ['title' => 'Payment expired', 'description' => 'When a pending payment expires — to guardian', 'body' => 'Payment of :amount EGP for :player has expired.'],
+    'payment_proof_rejected' => ['title' => 'Payment proof rejected', 'description' => 'When uploaded receipt is rejected — to guardian', 'body' => 'The uploaded payment proof for :player was rejected; please re-upload.'],
+    'proof_review_overdue' => ['title' => 'Overdue proof reviews', 'description' => 'Alert to staff when payment proofs await review', 'body' => 'There are :count payment proofs awaiting review.'],
 ];
