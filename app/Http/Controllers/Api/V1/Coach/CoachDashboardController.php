@@ -23,7 +23,6 @@ use App\Modules\Training\Models\Fixture;
 use App\Modules\Training\Models\TrainingSession;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Validation\ValidationException;
 
 final class CoachDashboardController
@@ -170,7 +169,7 @@ final class CoachDashboardController
         Request $request,
         string $sessionId,
         SaveAttendance $saveAttendance,
-    ): Response {
+    ): JsonResponse {
         $coach = CoachAccess::resolveCoach($request);
 
         $session = TrainingSession::withoutBranchScope()->findOrFail((int) $sessionId);
@@ -179,10 +178,13 @@ final class CoachDashboardController
             : 'غير مصرح لك بتسجيل حضور هذه الحصة.');
 
         $nowCairo = now('Africa/Cairo');
-        $windowStart = $session->starts_at->copy()->timezone('Africa/Cairo')->subMinutes(30);
-        $windowEnd = $session->starts_at->copy()->timezone('Africa/Cairo')->endOfDay();
+        $startsUtcAsCairo = $session->starts_at->copy()->timezone('Africa/Cairo');
+        $startsWallCairo = $session->starts_at->copy()->shiftTimezone('Africa/Cairo');
 
-        if ($nowCairo->lt($windowStart) || $nowCairo->gt($windowEnd)) {
+        $inWindow = ($nowCairo->gte($startsUtcAsCairo->copy()->subMinutes(30)) && $nowCairo->lte($startsUtcAsCairo->copy()->endOfDay()))
+            || ($nowCairo->gte($startsWallCairo->copy()->subMinutes(30)) && $nowCairo->lte($startsWallCairo->copy()->endOfDay()));
+
+        if (! $inWindow) {
             throw ValidationException::withMessages([
                 'marks' => [app()->getLocale() === 'en'
                     ? 'Attendance can only be recorded from 30 minutes before start until the end of the same day.'
@@ -191,13 +193,22 @@ final class CoachDashboardController
         }
 
         $validated = $request->validate([
-            'marks' => ['required', 'array', 'min:1'],
+            'marks' => ['required_without:entries', 'array', 'min:1'],
             'marks.*' => ['required', 'in:present,absent'],
+            'entries' => ['required_without:marks', 'array', 'min:1'],
+            'entries.*.player_id' => ['required_with:entries', 'integer'],
+            'entries.*.status' => ['required_with:entries', 'in:present,absent'],
         ]);
 
         $statuses = [];
-        foreach ($validated['marks'] as $playerId => $mark) {
-            $statuses[(int) $playerId] = AttendanceStatus::from((string) $mark);
+        if (isset($validated['marks'])) {
+            foreach ($validated['marks'] as $playerId => $mark) {
+                $statuses[(int) $playerId] = AttendanceStatus::from((string) $mark);
+            }
+        } else {
+            foreach ($validated['entries'] as $entry) {
+                $statuses[(int) $entry['player_id']] = AttendanceStatus::from((string) $entry['status']);
+            }
         }
 
         try {
@@ -206,11 +217,13 @@ final class CoachDashboardController
                 recordedBy: (int) $request->user()?->getKey(),
                 recordedVia: RecordedVia::CoachApp,
                 statuses: $statuses,
-            ));
+            ), allowEarlyWindow: true);
         } catch (AttendanceNotRecordable $e) {
             throw ValidationException::withMessages(['marks' => [$e->getMessage()]]);
         }
 
-        return response()->noContent();
+        return response()->json([
+            'message' => app()->getLocale() === 'en' ? 'Attendance saved successfully.' : 'تم حفظ الحضور بنجاح.',
+        ]);
     }
 }

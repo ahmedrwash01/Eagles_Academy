@@ -122,7 +122,8 @@ it('serves coach today, roster, attendance, evaluations, lineup, and parent sche
         ->postJson("/api/v1/coach/sessions/{$session->id}/attendance", [
             'marks' => [(string) $player->id => 'present'],
         ])
-        ->assertNoContent();
+        ->assertOk()
+        ->assertJsonStructure(['message']);
 
     // Coach pending evaluations & submit evaluation
     $this->withToken($coachToken)

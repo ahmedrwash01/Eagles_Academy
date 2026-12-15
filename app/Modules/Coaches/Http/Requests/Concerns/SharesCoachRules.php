@@ -60,6 +60,7 @@ trait SharesCoachRules
             trainsGoalkeepers: $this->boolean('trains_goalkeepers'),
             createAccount: $this->boolean('create_account'),
             username: $this->filled('username') ? (string) $this->validated('username') : null,
+            password: $this->filled('password') ? (string) $this->input('password') : null,
         );
     }
 }

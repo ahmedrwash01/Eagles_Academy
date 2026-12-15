@@ -15,5 +15,6 @@ final readonly class CoachData
         public bool $trainsGoalkeepers = false,
         public bool $createAccount = false,
         public ?string $username = null,
+        public ?string $password = null,
     ) {}
 }

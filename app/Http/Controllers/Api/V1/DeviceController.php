@@ -9,7 +9,6 @@ use App\Models\Device;
 use App\Modules\Notifications\Models\DeviceToken;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 
 final class DeviceController
 {
@@ -56,7 +55,7 @@ final class DeviceController
         ], 201);
     }
 
-    public function destroy(Request $request, string $token): Response
+    public function destroy(Request $request, string $token): JsonResponse
     {
         $actor = ApiActor::resolve($request);
         abort_if($actor === null, 401, __('Unauthenticated.'));
@@ -73,6 +72,8 @@ final class DeviceController
             ->where('token', $token)
             ->update(['revoked_at' => now()]);
 
-        return response()->noContent();
+        return response()->json([
+            'message' => app()->getLocale() === 'en' ? 'Device token deleted successfully.' : 'تم حذف رمز الجهاز بنجاح.',
+        ]);
     }
 }

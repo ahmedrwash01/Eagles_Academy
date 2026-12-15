@@ -33,6 +33,7 @@ final class StoreCoachRequest extends FormRequest
                 'regex:/^[a-z0-9._]+$/',
                 Rule::unique('users', 'username'),
             ],
+            'password' => ['nullable', 'string', 'min:6', 'max:100'],
         ];
     }
 }

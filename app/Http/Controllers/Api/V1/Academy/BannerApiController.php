@@ -10,7 +10,6 @@ use App\Modules\Banners\Enums\BannerTarget;
 use App\Modules\Banners\Models\Banner;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 
 final class BannerApiController
@@ -65,11 +64,13 @@ final class BannerApiController
         return response()->json(['data' => $data]);
     }
 
-    public function click(string $id): Response
+    public function click(string $id): JsonResponse
     {
         $banner = Banner::query()->findOrFail((int) $id);
         $banner->increment('clicks_count');
 
-        return response()->noContent();
+        return response()->json([
+            'message' => app()->getLocale() === 'en' ? 'Banner click recorded.' : 'تم تسجيل نقرة البانر.',
+        ]);
     }
 }

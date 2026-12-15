@@ -25,7 +25,9 @@ document.addEventListener('submit', (event) => {
   if (!(form instanceof HTMLFormElement) || form.method.toUpperCase() === 'GET') {
     return;
   }
-  form.querySelectorAll('button[type="submit"], input[type="submit"]').forEach((btn) => {
-    btn.setAttribute('disabled', 'disabled');
-  });
+  setTimeout(() => {
+    form.querySelectorAll('button[type="submit"], input[type="submit"]').forEach((btn) => {
+      btn.setAttribute('disabled', 'disabled');
+    });
+  }, 0);
 });

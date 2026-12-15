@@ -11,10 +11,11 @@ use Illuminate\Support\Str;
 
 final class CreateCoachAccount
 {
-    public function execute(Coach $coach, string $username): string
+    public function execute(Coach $coach, string $username, ?string $password = null): string
     {
-        return DB::transaction(function () use ($coach, $username): string {
-            $plainPassword = Str::random(10);
+        return DB::transaction(function () use ($coach, $username, $password): string {
+            $hasCustomPassword = $password !== null && trim($password) !== '';
+            $plainPassword = $hasCustomPassword ? $password : Str::random(10);
 
             $user = User::query()->create([
                 'branch_id' => $coach->branch_id,
@@ -24,7 +25,7 @@ final class CreateCoachAccount
                 'job_title' => $coach->title_en,
                 'is_owner' => false,
                 'is_active' => true,
-                'must_change_password' => true,
+                'must_change_password' => ! $hasCustomPassword,
             ]);
 
             $coach->update(['user_id' => $user->id]);

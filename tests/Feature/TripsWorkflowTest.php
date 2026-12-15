@@ -106,9 +106,6 @@ it('validates trip form enforces access control and exports registrants', functi
         ->withSession(['current_branch_id' => $branch->id])
         ->post(route('content.trips.store'), [
             'title_ar' => 'رحلة',
-            'description_ar' => 'وصف',
-            'program_ar' => 'برنامج',
-            'includes_ar' => 'شامل',
             'title_en' => 'Trip Only',
             'destination' => 'الفيوم',
             'starts_on' => now()->addDays(5)->toDateString(),
@@ -116,7 +113,19 @@ it('validates trip form enforces access control and exports registrants', functi
             'seats_total' => 20,
             'status' => 'draft',
         ])
-        ->assertSessionHasErrors(['description_en', 'program_en', 'includes_en']);
+        ->assertSessionHasNoErrors()
+        ->assertRedirect();
+
+    $this->actingAs($owner)
+        ->withSession(['current_branch_id' => $branch->id])
+        ->post(route('content.trips.store'), [
+            'destination' => 'الفيوم',
+            'starts_on' => now()->addDays(5)->toDateString(),
+            'price' => 300,
+            'seats_total' => 20,
+            'status' => 'draft',
+        ])
+        ->assertSessionHasErrors(['title_ar']);
 
     $this->actingAs($owner)
         ->withSession(['current_branch_id' => $branch->id])

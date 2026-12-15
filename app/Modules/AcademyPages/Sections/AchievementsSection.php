@@ -63,6 +63,7 @@ final class AchievementsSection implements AcademySectionDefinition
             itemLabelKey: 'academy-pages::messages.item_labels.achievement',
             fields: [
                 new FieldDefinition('title', 'text', translatable: true, required: true, rules: ['max:150']),
+                new FieldDefinition('subtitle', 'text', translatable: true, required: false, rules: ['max:150']),
                 new FieldDefinition('year', 'number', translatable: false, required: true, rules: ['integer', 'min:1990', "max:{$maxYear}"]),
                 new FieldDefinition('medal', 'select', translatable: false, required: true, options: [
                     'gold' => 'academy-pages::messages.medals.gold',

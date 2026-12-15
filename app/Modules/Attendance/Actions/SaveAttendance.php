@@ -25,9 +25,9 @@ final class SaveAttendance
         private readonly CurrentBranch $currentBranch,
     ) {}
 
-    public function execute(AttendanceInput $input): AttendanceSheet
+    public function execute(AttendanceInput $input, bool $allowEarlyWindow = false): AttendanceSheet
     {
-        $branchId = $this->resolveRecordableBranch($input->entry);
+        $branchId = $this->resolveRecordableBranch($input->entry, $allowEarlyWindow);
         $events = [];
 
         $sheet = DB::transaction(function () use ($input, $branchId, &$events): AttendanceSheet {
@@ -50,7 +50,7 @@ final class SaveAttendance
         return $sheet;
     }
 
-    private function resolveRecordableBranch(AttendanceEntryRef $ref): int
+    private function resolveRecordableBranch(AttendanceEntryRef $ref, bool $allowEarlyWindow = false): int
     {
         $model = $ref->type === 'session'
             ? TrainingSession::query()->findOrFail($ref->id)
@@ -60,9 +60,11 @@ final class SaveAttendance
             throw AttendanceNotRecordable::cancelled();
         }
 
-        $startsAt = $model instanceof TrainingSession ? $model->starts_at : $model->kickoff_at;
-        if ($startsAt->gt(now())) {
-            throw AttendanceNotRecordable::notStarted();
+        if (! $allowEarlyWindow) {
+            $startsAt = $model instanceof TrainingSession ? $model->starts_at : $model->kickoff_at;
+            if ($startsAt->gt(now())) {
+                throw AttendanceNotRecordable::notStarted();
+            }
         }
 
         return $model->branch_id ?? (int) $this->currentBranch->id();

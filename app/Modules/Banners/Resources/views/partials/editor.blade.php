@@ -13,7 +13,11 @@
         @endif
 
         <x-ui::field :label="__('banners::messages.fields.image')" :error="$errors->first('image')" :required="! $isEdit">
-            <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp" class="block w-full text-xs">
+            <x-ui::image-upload
+                name="image"
+                :preview="$banner?->image_path ? \Illuminate\Support\Facades\Storage::disk('public')->url($banner->image_path) : ''"
+                :button-label="app()->getLocale() === 'ar' ? 'اختيار صورة البانر' : 'Choose banner image'"
+            />
         </x-ui::field>
 
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">

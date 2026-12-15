@@ -82,7 +82,8 @@ it('serves banners with view/click tracking, news, trips, tournaments, and acade
         ->assertJsonPath('data.0.link.type', 'route');
 
     $this->postJson("/api/v1/academy/banners/{$banner->id}/click")
-        ->assertNoContent();
+        ->assertOk()
+        ->assertJsonStructure(['message']);
 
     expect($banner->fresh()->views_count)->toBe(1)
         ->and($banner->fresh()->clicks_count)->toBe(1);
@@ -159,7 +160,8 @@ it('submits complaints with idempotency and lists/reads notifications', function
 
     $this->withToken($token)
         ->postJson('/api/v1/notifications/read', ['ids' => [(string) $recipient->id]])
-        ->assertNoContent();
+        ->assertOk()
+        ->assertJsonStructure(['message']);
 
     expect($recipient->fresh()->read_at)->not->toBeNull();
 });

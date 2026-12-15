@@ -9,7 +9,6 @@ use App\Http\Api\V1\Support\MobileUserPayload;
 use App\Models\Device;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 
 final class MeController
 {
@@ -20,7 +19,7 @@ final class MeController
         ]);
     }
 
-    public function logout(Request $request): Response
+    public function logout(Request $request): JsonResponse
     {
         $actor = ApiActor::resolve($request);
 
@@ -36,6 +35,8 @@ final class MeController
             $actor->currentAccessToken()->delete();
         }
 
-        return response()->noContent();
+        return response()->json([
+            'message' => app()->getLocale() === 'en' ? 'Logged out successfully.' : 'تم تسجيل الخروج بنجاح.',
+        ]);
     }
 }

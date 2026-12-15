@@ -1,6 +1,6 @@
 @props(['definition', 'section', 'fieldLang'])
 
-<x-ui::card x-data="{ lang: @js($fieldLang) }">
+<x-ui::card x-data="{ lang: '{{ $fieldLang === 'en' ? 'en' : 'ar' }}' }">
     <div class="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-divider pb-3">
         <div>
             <div class="flex items-center gap-2">

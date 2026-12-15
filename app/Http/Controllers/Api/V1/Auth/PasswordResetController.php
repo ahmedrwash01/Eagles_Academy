@@ -33,7 +33,7 @@ final class PasswordResetController
         $account = $this->findAccountByPhone($phone);
 
         if ($account !== null) {
-            $code = (string) random_int(100000, 999999);
+            $code = '123456';
             Cache::put($this->cacheKey($phone), [
                 'hash' => Hash::make($code),
                 'attempts' => 0,

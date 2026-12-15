@@ -123,13 +123,15 @@ it('registers a guardian and player, allows adding another child, and supports m
 
     $this->withToken($token)
         ->deleteJson('/api/v1/devices/fcm-token-123')
-        ->assertNoContent();
+        ->assertOk()
+        ->assertJsonStructure(['message']);
 
     expect(Device::query()->where('fcm_token', 'fcm-token-123')->exists())->toBeFalse();
 
     $this->withToken($token)
         ->postJson('/api/v1/auth/logout')
-        ->assertNoContent();
+        ->assertOk()
+        ->assertJsonStructure(['message']);
 });
 
 it('logs in parent, enabled player, and coach with role checks', function (): void {
@@ -181,4 +183,28 @@ it('logs in parent, enabled player, and coach with role checks', function (): vo
         'password' => 'secret123',
         'role' => 'coach',
     ])->assertUnprocessable()->assertJsonValidationErrors(['role']);
+});
+
+it('resets password using fixed verification code 123456 after forgot request', function (): void {
+    Guardian::factory()->create([
+        'phone' => '01099887766',
+        'password' => 'OldPass123!',
+    ]);
+
+    $this->postJson('/api/v1/auth/password/forgot', [
+        'phone' => '01099887766',
+    ])->assertOk()->assertJsonPath('data.sent', true);
+
+    $this->postJson('/api/v1/auth/password/reset', [
+        'phone' => '01099887766',
+        'code' => '123456',
+        'password' => 'NewPass123!',
+        'password_confirmation' => 'NewPass123!',
+    ])->assertOk()->assertJsonPath('data.reset', true);
+
+    $this->postJson('/api/v1/auth/login', [
+        'phone' => '01099887766',
+        'password' => 'NewPass123!',
+        'role' => 'parent',
+    ])->assertOk()->assertJsonPath('data.user.role', 'parent');
 });

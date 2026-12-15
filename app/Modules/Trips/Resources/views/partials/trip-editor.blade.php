@@ -14,7 +14,7 @@
         </div>
     </div>
 
-    <form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="space-y-3">
+    <form method="POST" action="{{ $action }}" enctype="multipart/form-data" novalidate class="space-y-3">
         @csrf
         @if ($isEdit)
             @method('PUT')
@@ -24,14 +24,14 @@
             <x-ui::field :label="__('trips::messages.fields.title_ar')" :error="$errors->first('title_ar')" required>
                 <x-ui::input name="title_ar" :value="old('title_ar', $trip?->title_ar)" required />
             </x-ui::field>
-            <x-ui::field :label="__('trips::messages.fields.description_ar')" :error="$errors->first('description_ar')" required>
-                <x-ui::textarea name="description_ar" rows="2" required>{{ old('description_ar', $trip?->description_ar) }}</x-ui::textarea>
+            <x-ui::field :label="__('trips::messages.fields.description_ar')" :error="$errors->first('description_ar')">
+                <x-ui::textarea name="description_ar" rows="2">{{ old('description_ar', $trip?->description_ar) }}</x-ui::textarea>
             </x-ui::field>
-            <x-ui::field :label="__('trips::messages.fields.program_ar')" :error="$errors->first('program_ar')" required>
-                <x-ui::textarea name="program_ar" rows="2" required>{{ old('program_ar', $trip?->program_ar) }}</x-ui::textarea>
+            <x-ui::field :label="__('trips::messages.fields.program_ar')" :error="$errors->first('program_ar')">
+                <x-ui::textarea name="program_ar" rows="2">{{ old('program_ar', $trip?->program_ar) }}</x-ui::textarea>
             </x-ui::field>
-            <x-ui::field :label="__('trips::messages.fields.includes_ar')" :error="$errors->first('includes_ar')" required>
-                <x-ui::textarea name="includes_ar" rows="2" required>{{ old('includes_ar', $trip?->includes_ar) }}</x-ui::textarea>
+            <x-ui::field :label="__('trips::messages.fields.includes_ar')" :error="$errors->first('includes_ar')">
+                <x-ui::textarea name="includes_ar" rows="2">{{ old('includes_ar', $trip?->includes_ar) }}</x-ui::textarea>
             </x-ui::field>
         </div>
 
@@ -78,7 +78,11 @@
         </div>
 
         <x-ui::field :label="__('trips::messages.fields.cover_image')" :error="$errors->first('cover_image')">
-            <input type="file" name="cover_image" accept=".jpg,.jpeg,.png,.webp" class="block w-full text-xs">
+            <x-ui::image-upload
+                name="cover_image"
+                :preview="$trip?->cover_image_path ? \Illuminate\Support\Facades\Storage::disk('public')->url($trip->cover_image_path) : ''"
+                :button-label="app()->getLocale() === 'ar' ? 'اختيار صورة الغلاف' : 'Choose cover image'"
+            />
         </x-ui::field>
 
         <label class="flex items-center gap-2 text-sm text-text-primary">
@@ -86,9 +90,21 @@
             <span>{{ __('trips::messages.fields.notify_on_publish') }}</span>
         </label>
 
+        @if ($errors->any())
+            <x-ui::alert variant="danger">
+                <ul class="list-disc space-y-1 ps-4 text-xs">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </x-ui::alert>
+        @endif
+
+        <input type="hidden" name="status" x-ref="statusInput" value="{{ old('status', $trip?->status->value ?? 'draft') }}">
+
         <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
-            <x-ui::button type="submit" name="status" value="draft" variant="secondary" size="sm">{{ __('trips::messages.actions.save_draft') }}</x-ui::button>
-            <x-ui::button type="submit" name="status" value="published" variant="primary" size="sm">{{ __('trips::messages.actions.publish') }}</x-ui::button>
+            <x-ui::button type="submit" x-on:click="$refs.statusInput.value = 'draft'" variant="secondary" size="sm">{{ __('trips::messages.actions.save_draft') }}</x-ui::button>
+            <x-ui::button type="submit" x-on:click="$refs.statusInput.value = 'published'" variant="primary" size="sm">{{ __('trips::messages.actions.publish') }}</x-ui::button>
         </div>
     </form>
 

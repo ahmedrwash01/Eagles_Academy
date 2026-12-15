@@ -20,9 +20,15 @@ final class AcademyInfoController
 {
     public function article(string $slug): JsonResponse
     {
+        $aliases = [
+            'about' => 'about_us',
+            'goalkeepers' => 'goalkeeper_school',
+        ];
+        $candidates = array_values(array_unique([$slug, $aliases[$slug] ?? $slug]));
+
         $section = AcademySection::query()
             ->with(['items' => static fn ($q) => $q->orderBy('sort_order')])
-            ->where('key', $slug)
+            ->whereIn('key', $candidates)
             ->where('is_visible', true)
             ->first();
 
@@ -121,27 +127,55 @@ final class AcademyInfoController
     {
         $section = AcademySection::query()
             ->with(['items' => static fn ($q) => $q->orderBy('sort_order')])
-            ->where('key', 'programs')
+            ->whereIn('key', ['training_programs', 'programs'])
+            ->get()
+            ->sortBy(static fn (AcademySection $s): int => $s->key === 'training_programs' ? 0 : 1)
             ->first();
 
-        $items = $section === null ? [] : $section->items->map(static fn (AcademyItem $item): array => [
-            'title' => $item->title,
-            'ages' => (string) ($item->data['ages'] ?? ''),
-            'schedule' => $item->subtitle,
-            'monthly_fee' => (float) ($item->data['monthly_fee'] ?? 0),
-            'focus' => is_array($item->data['focus'] ?? null) ? $item->data['focus'] : [],
-        ])->all();
+        $isEn = app()->getLocale() === 'en';
+
+        $items = $section === null ? [] : $section->items->map(static function (AcademyItem $item) use ($isEn): array {
+            $data = $item->data ?? [];
+            $ages = isset($data['age_from'], $data['age_to'])
+                ? "{$data['age_from']}-{$data['age_to']}"
+                : (string) ($data['ages'] ?? '');
+
+            $sessions = $isEn
+                ? ($data['sessions_en'] ?? $data['sessions_ar'] ?? null)
+                : ($data['sessions_ar'] ?? $data['sessions_en'] ?? null);
+
+            $focusRaw = $data['focus'] ?? ($isEn
+                ? ($data['focus_en'] ?? $data['focus_ar'] ?? null)
+                : ($data['focus_ar'] ?? $data['focus_en'] ?? null));
+            $focus = is_array($focusRaw)
+                ? $focusRaw
+                : array_values(array_filter(array_map('trim', preg_split('/[\r\n،,]+/u', (string) $focusRaw) ?: [])));
+
+            return [
+                'title' => $item->title,
+                'ages' => $ages,
+                'schedule' => is_string($sessions) && $sessions !== '' ? $sessions : $item->subtitle,
+                'monthly_fee' => (float) ($data['monthly_price'] ?? $data['monthly_fee'] ?? 0),
+                'focus' => $focus,
+            ];
+        })->all();
 
         return response()->json(['data' => $items]);
     }
 
     public function partners(string $kind): JsonResponse
     {
-        if (! in_array($kind, ['sponsor', 'partner'], true)) {
+        $normalized = match ($kind) {
+            'sponsor', 'sponsors' => 'sponsor',
+            'partner', 'partners' => 'partner',
+            default => null,
+        };
+
+        if ($normalized === null) {
             return response()->json(['message' => __('Not found.')], 404);
         }
 
-        $sectionKey = $kind === 'sponsor' ? 'sponsors' : 'partners';
+        $sectionKey = $normalized === 'sponsor' ? 'sponsors' : 'partners';
         $section = AcademySection::query()
             ->with(['items' => static fn ($q) => $q->orderBy('sort_order')])
             ->where('key', $sectionKey)
@@ -149,7 +183,7 @@ final class AcademyInfoController
 
         $items = $section === null ? [] : $section->items->map(static fn (AcademyItem $item): array => [
             'name' => $item->title,
-            'kind' => $kind,
+            'kind' => $normalized,
             'description' => $item->subtitle,
             'since' => isset($item->data['since']) ? (int) $item->data['since'] : null,
             'logo' => $item->image_path ? Storage::disk('public')->url($item->image_path) : null,
@@ -162,27 +196,61 @@ final class AcademyInfoController
     {
         $section = AcademySection::query()
             ->with(['items' => static fn ($q) => $q->orderBy('sort_order')])
-            ->where('key', 'contact')
+            ->whereIn('key', ['contact_numbers', 'contact'])
+            ->get()
+            ->sortBy(static fn (AcademySection $s): int => $s->key === 'contact_numbers' ? 0 : 1)
             ->first();
 
         $socialsSection = AcademySection::query()
             ->with(['items' => static fn ($q) => $q->orderBy('sort_order')])
-            ->where('key', 'socials')
+            ->whereIn('key', ['our_pages', 'socials'])
+            ->get()
+            ->sortBy(static fn (AcademySection $s): int => $s->key === 'our_pages' ? 0 : 1)
             ->first();
 
         $socials = $socialsSection === null ? [] : $socialsSection->items->map(static fn (AcademyItem $item): array => [
             'platform' => strtolower((string) ($item->data['platform'] ?? $item->title)),
-            'handle' => $item->subtitle,
+            'handle' => $item->subtitle !== '' ? $item->subtitle : $item->title,
             'url' => (string) ($item->data['url'] ?? ''),
         ])->all();
 
+        $phones = [];
+        $whatsapp = $section?->cta_value;
+        $email = null;
+        $address = $section !== null ? ($section->description ?? '') : '';
+        $hours = $section !== null ? ($section->body ?? '') : '';
+
+        if ($section !== null) {
+            $hasTypedItems = $section->items->contains(static fn (AcademyItem $item): bool => isset($item->data['kind']) || isset($item->data['type']));
+
+            if ($hasTypedItems) {
+                foreach ($section->items as $item) {
+                    $kind = (string) ($item->data['kind'] ?? $item->data['type'] ?? '');
+                    $value = (string) ($item->data['value'] ?? $item->title);
+                    if ($value === '') {
+                        continue;
+                    }
+                    match ($kind) {
+                        'phone' => $phones[] = $value,
+                        'whatsapp' => $whatsapp ??= $value,
+                        'email' => $email ??= $value,
+                        'address' => $address = $address !== '' ? $address : $value,
+                        'hours' => $hours = $hours !== '' ? $hours : $value,
+                        default => null,
+                    };
+                }
+            } else {
+                $phones = $section->items->pluck('title')->filter()->values()->all();
+            }
+        }
+
         return response()->json([
             'data' => [
-                'phones' => $section !== null ? $section->items->pluck('title')->filter()->values()->all() : [],
-                'whatsapp' => $section?->cta_value,
-                'email' => null,
-                'address' => $section !== null ? ($section->description ?? '') : '',
-                'hours' => $section !== null ? ($section->body ?? '') : '',
+                'phones' => $phones,
+                'whatsapp' => $whatsapp,
+                'email' => $email,
+                'address' => $address,
+                'hours' => $hours,
                 'socials' => $socials,
             ],
         ]);

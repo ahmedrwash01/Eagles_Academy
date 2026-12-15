@@ -108,11 +108,16 @@
         <x-ui::field :label="__('notifications::messages.fields.body_ar')" :error="$errors->first('body_ar')" required><x-ui::textarea name="body_ar" rows="3" maxlength="500" required>{{ old('body_ar') }}</x-ui::textarea></x-ui::field>
         <x-ui::field :label="__('notifications::messages.fields.body_en')" :error="$errors->first('body_en')"><x-ui::textarea name="body_en" rows="2" maxlength="500" dir="ltr">{{ old('body_en') }}</x-ui::textarea></x-ui::field>
 
-        <div class="flex flex-wrap items-center gap-2">
-            <input type="hidden" name="send_mode" :value="sendMode">
-            <button type="button" @click="sendMode = 'now'" :class="sendMode === 'now' ? 'border-brand bg-brand text-on-brand' : 'border-line bg-surface-muted text-content-secondary hover:text-content'" class="rounded-control border px-3 py-1.5 text-xs font-semibold transition">{{ __('notifications::messages.fields.send_now') }}</button>
-            <button type="button" @click="sendMode = 'scheduled'" :class="sendMode === 'scheduled' ? 'border-brand bg-brand text-on-brand' : 'border-line bg-surface-muted text-content-secondary hover:text-content'" class="rounded-control border px-3 py-1.5 text-xs font-semibold transition">{{ __('notifications::messages.fields.scheduled') }}</button>
-            <input x-show="sendMode === 'scheduled'" x-cloak type="datetime-local" name="scheduled_at" value="{{ old('scheduled_at') }}" class="h-9 rounded-control border border-line bg-surface px-3 text-xs text-content focus:border-brand focus:outline-none">
+        <div class="space-y-2">
+            <label class="block text-xs font-semibold text-content-secondary">{{ app()->getLocale() === 'ar' ? 'توقيت الإرسال' : 'Delivery timing' }}</label>
+            <div class="flex flex-wrap items-center gap-2">
+                <input type="hidden" name="send_mode" :value="sendMode">
+                <div class="inline-flex rounded-control border border-line bg-surface-muted p-1">
+                    <button type="button" @click="sendMode = 'now'" :class="sendMode === 'now' ? 'bg-surface text-content shadow-sm border-line-strong' : 'text-content-muted hover:text-content border-transparent'" class="rounded-control border px-3 py-1 text-xs font-semibold transition">{{ __('notifications::messages.fields.send_now') }}</button>
+                    <button type="button" @click="sendMode = 'scheduled'" :class="sendMode === 'scheduled' ? 'bg-surface text-content shadow-sm border-line-strong' : 'text-content-muted hover:text-content border-transparent'" class="rounded-control border px-3 py-1 text-xs font-semibold transition">{{ __('notifications::messages.fields.scheduled') }}</button>
+                </div>
+                <input x-show="sendMode === 'scheduled'" x-cloak type="datetime-local" name="scheduled_at" value="{{ old('scheduled_at') }}" class="h-9 rounded-control border border-line bg-surface px-3 text-xs text-content focus:border-brand focus:outline-none">
+            </div>
         </div>
 
         <div class="flex justify-end"><x-ui::button type="submit" variant="primary">{{ __('notifications::messages.actions.send') }}</x-ui::button></div>

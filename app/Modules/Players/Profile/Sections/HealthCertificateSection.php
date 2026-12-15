@@ -42,6 +42,8 @@ final class HealthCertificateSection implements ProfileSection
         return [
             'player' => $player,
             'state' => PlayerPresenter::healthCertificateState($player),
+            'uploadedLabel' => $player->health_certificate_uploaded_at?->format('Y-m-d'),
+            'expiresLabel' => $player->health_certificate_expires_on?->format('Y-m-d'),
         ];
     }
 }

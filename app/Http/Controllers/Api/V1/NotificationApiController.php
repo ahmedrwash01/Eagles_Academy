@@ -8,7 +8,6 @@ use App\Http\Api\V1\Support\ApiActor;
 use App\Modules\Notifications\Models\AppNotificationRecipient;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
 
 final class NotificationApiController
@@ -48,25 +47,31 @@ final class NotificationApiController
         return response()->json(['data' => $data]);
     }
 
-    public function markRead(Request $request): Response
+    public function markRead(Request $request): JsonResponse
     {
         $actor = ApiActor::resolve($request);
         abort_if($actor === null, 401, __('Unauthenticated.'));
 
         $validated = $request->validate([
-            'ids' => ['required', 'array', 'min:1'],
+            'all' => ['sometimes', 'boolean'],
+            'ids' => ['required_unless:all,true,1', 'array', 'min:1'],
             'ids.*' => ['required'],
         ]);
 
-        $ids = array_map(static fn ($id): int => (int) $id, $validated['ids']);
-
-        AppNotificationRecipient::query()
+        $query = AppNotificationRecipient::query()
             ->where('recipient_type', $actor->getMorphClass())
             ->where('recipient_id', $actor->getKey())
-            ->whereIn('id', $ids)
-            ->whereNull('read_at')
-            ->update(['read_at' => now()]);
+            ->whereNull('read_at');
 
-        return response()->noContent();
+        if (! $request->boolean('all')) {
+            $ids = array_map(static fn ($id): int => (int) $id, $validated['ids']);
+            $query->whereIn('id', $ids);
+        }
+
+        $query->update(['read_at' => now()]);
+
+        return response()->json([
+            'message' => app()->getLocale() === 'en' ? 'Notifications marked as read.' : 'تم تحديد الإشعارات كمقروءة.',
+        ]);
     }
 }

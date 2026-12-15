@@ -35,7 +35,7 @@ final class CreateCoach
 
             $plainPassword = null;
             if ($data->createAccount && $data->username !== null && trim($data->username) !== '') {
-                $plainPassword = $this->createAccount->execute($coach, $data->username);
+                $plainPassword = $this->createAccount->execute($coach, $data->username, $data->password);
             }
 
             return ['coach' => $coach->refresh(), 'plainPassword' => $plainPassword];
