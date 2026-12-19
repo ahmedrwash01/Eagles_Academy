@@ -1,5 +1,5 @@
-<div x-show="createOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-  <div x-data="{ selectedPages: [] }" @click.outside="createOpen = false" class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-line bg-surface p-6 shadow-xl">
+<div x-show="createOpen" x-cloak @click.self="createOpen = false" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+  <div x-data="{ selectedPages: [] }" class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-line bg-surface p-6 shadow-xl">
     <div class="mb-4 flex items-center justify-between">
       <h2 class="text-lg font-bold text-content">{{ __('access::messages.add_user') }}</h2>
       <button type="button" @click="createOpen = false" class="text-content-muted hover:text-content">&times;</button>

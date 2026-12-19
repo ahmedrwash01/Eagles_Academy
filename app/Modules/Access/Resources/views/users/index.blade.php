@@ -57,7 +57,7 @@
     @endif
 
     <form method="GET" action="{{ route('users.index') }}" class="flex flex-wrap items-end gap-3 rounded-xl border border-line bg-surface p-4">
-      <div class="min-w-56 flex-1">
+      <div class="w-full min-w-0 sm:min-w-56 sm:flex-1">
         <x-ui::input name="search" :value="$filters['search'] ?? ''" :placeholder="__('access::messages.search_placeholder')" />
       </div>
       @if ($actor->is_owner)
@@ -77,10 +77,10 @@
     </form>
 
     <div class="grid gap-6 lg:grid-cols-3">
-      <div class="lg:col-span-2">
+      <div class="min-w-0 lg:col-span-2">
         @include('access::users.partials.table')
       </div>
-      <div class="rounded-xl border border-line bg-surface p-4">
+      <div class="min-w-0 rounded-xl border border-line bg-surface p-4">
         <div class="mb-3 flex items-center justify-between">
           <h2 class="text-base font-semibold text-content">{{ __('access::messages.activity') }}</h2>
           <template x-if="activityUrl">

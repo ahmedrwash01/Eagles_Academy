@@ -41,7 +41,7 @@
         @endif
 
         @if ($reviewPayment->status === PaymentStatus::UnderReview && $latestProof !== null)
-          <form method="POST" action="{{ route('payments.proofs.approve', $reviewPayment) }}" class="space-y-2.5 rounded-xl border border-line p-3">
+          <form method="POST" action="{{ route('payments.proofs.approve', $reviewPayment) }}" x-data class="space-y-2.5 rounded-xl border border-line p-3">
             @csrf
             <label class="flex items-center gap-2 text-xs font-medium text-content">
               <input type="checkbox" name="verified_in_account" value="1" required class="rounded" />
@@ -57,11 +57,12 @@
             @if ($latestProof->duplicate_of_proof_id !== null)
               <input type="text" name="duplicate_override_reason" placeholder="{{ __('billing::messages.review.duplicate_override_placeholder') }}" class="w-full rounded-lg border border-line bg-surface px-3 py-1.5 text-xs text-content" />
             @endif
+            <input type="hidden" name="activate_player" x-ref="activateInput" value="0">
             <div class="flex flex-wrap gap-2">
               @if ($reviewPayment->purpose === PaymentPurpose::Registration && $activateOnApproval)
-                <x-ui::button type="submit" name="activate_player" value="1" size="sm">{{ __('billing::messages.review.approve_and_activate') }}</x-ui::button>
+                <x-ui::button type="submit" x-on:click="$refs.activateInput.value = '1'" size="sm">{{ __('billing::messages.review.approve_and_activate') }}</x-ui::button>
               @endif
-              <x-ui::button type="submit" size="sm" variant="secondary">{{ __('billing::messages.review.approve') }}</x-ui::button>
+              <x-ui::button type="submit" x-on:click="$refs.activateInput.value = '0'" size="sm" variant="secondary">{{ __('billing::messages.review.approve') }}</x-ui::button>
             </div>
           </form>
 

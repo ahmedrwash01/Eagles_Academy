@@ -35,6 +35,7 @@ it('protects every application route with auth and page middleware or explicit a
         'api/v1/academy/banners',
         'api/v1/academy/banners/{id}/click',
         'api/v1/academy/news',
+        'api/v1/academy/news/{id}',
         'api/v1/academy/trips',
         'api/v1/academy/tournaments',
         'api/v1/academy/info/articles/{slug}',

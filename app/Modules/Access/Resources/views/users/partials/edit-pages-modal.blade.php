@@ -1,6 +1,6 @@
 <template x-if="editUser">
-  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-    <div @click.outside="editUser = null" class="w-full max-w-lg rounded-2xl border border-line bg-surface p-6 shadow-xl">
+  <div @click.self="editUser = null" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div class="w-full max-w-lg rounded-2xl border border-line bg-surface p-6 shadow-xl">
       <h2 class="mb-4 text-lg font-bold text-content">{{ __('access::messages.edit_user') }}</h2>
       <form method="POST" :action="'{{ url('/users') }}/' + editUser.id" class="space-y-4">
         @csrf
@@ -40,8 +40,9 @@
   </div>
 </template>
 
-<div x-show="pagesUser" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-  <div @click.outside="pagesUser = null" class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-line bg-surface p-6 shadow-xl">
+<template x-if="pagesUser">
+  <div @click.self="pagesUser = null" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-line bg-surface p-6 shadow-xl">
     <h2 class="mb-4 text-lg font-bold text-content">{{ __('access::messages.edit_pages') }} — <span x-text="pagesUser?.name"></span></h2>
     <form method="POST" :action="'{{ url('/users') }}/' + pagesUser?.id + '/pages'" class="space-y-4">
       @csrf
@@ -80,4 +81,5 @@
       </div>
     </form>
   </div>
-</div>
+  </div>
+</template>

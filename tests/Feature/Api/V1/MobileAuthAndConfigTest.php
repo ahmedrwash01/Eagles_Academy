@@ -208,3 +208,25 @@ it('resets password using fixed verification code 123456 after forgot request', 
         'role' => 'parent',
     ])->assertOk()->assertJsonPath('data.user.role', 'parent');
 });
+
+it('deletes authenticated guardian account and revokes tokens', function (): void {
+    $guardian = Guardian::factory()->create([
+        'phone' => '01077665544',
+        'password' => 'Secret123!',
+    ]);
+
+    $token = $guardian->createToken('mobile-parent', ['role:parent'])->plainTextToken;
+
+    $this->withToken($token)
+        ->deleteJson('/api/v1/auth/account')
+        ->assertOk()
+        ->assertJsonStructure(['message']);
+
+    expect($guardian->fresh()->password)->toBeNull();
+
+    $this->postJson('/api/v1/auth/login', [
+        'phone' => '01077665544',
+        'password' => 'Secret123!',
+        'role' => 'parent',
+    ])->assertUnprocessable();
+});

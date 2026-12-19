@@ -28,15 +28,17 @@ use Illuminate\Support\Facades\Storage;
 
 final class ContentApiController
 {
-    public function news(): JsonResponse
+    public function news(Request $request): JsonResponse
     {
         $nowUtc = now('Africa/Cairo')->utc();
+        $category = $request->query('category', $request->query('tag'));
 
         $posts = NewsPost::query()
             ->where('status', NewsStatus::Published)
             ->where(static function ($q) use ($nowUtc): void {
                 $q->whereNull('published_at')->orWhere('published_at', '<=', $nowUtc);
             })
+            ->when(is_string($category) && $category !== '', static fn ($q) => $q->where('category', $category))
             ->orderByDesc('published_at')
             ->orderByDesc('id')
             ->get()
@@ -53,6 +55,31 @@ final class ContentApiController
             ->all();
 
         return response()->json(['data' => $posts]);
+    }
+
+    public function newsShow(string $id): JsonResponse
+    {
+        $nowUtc = now('Africa/Cairo')->utc();
+
+        $post = NewsPost::query()
+            ->where('status', NewsStatus::Published)
+            ->where(static function ($q) use ($nowUtc): void {
+                $q->whereNull('published_at')->orWhere('published_at', '<=', $nowUtc);
+            })
+            ->findOrFail((int) $id);
+
+        return response()->json([
+            'data' => [
+                'id' => (string) $post->id,
+                'title' => $post->title,
+                'published_at' => $post->published_at !== null
+                    ? $post->published_at->copy()->timezone('Africa/Cairo')->toIso8601String()
+                    : null,
+                'image' => $post->image_path ? Storage::disk('public')->url($post->image_path) : null,
+                'body' => $post->body,
+                'tag' => $post->category->value,
+            ],
+        ]);
     }
 
     public function trips(): JsonResponse

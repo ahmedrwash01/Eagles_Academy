@@ -14,6 +14,7 @@ use App\Modules\Attendance\Exceptions\StaleAttendanceSheet;
 use App\Modules\Attendance\Models\AttendanceRecord;
 use App\Modules\Attendance\Models\AttendanceSheet;
 use App\Modules\Attendance\Services\ExpectedAttendees;
+use App\Modules\Shared\Enums\RecordedVia;
 use App\Modules\Training\Models\Fixture;
 use App\Modules\Training\Models\TrainingSession;
 use Illuminate\Support\Facades\DB;
@@ -92,7 +93,13 @@ final class SaveAttendance
             }
         }
 
-        $sheet->update(['edited_by' => $input->recordedBy, 'edited_at' => now(), 'version' => $sheet->version + 1]);
+        $updates = ['version' => $sheet->version + 1];
+        if ($input->recordedVia === RecordedVia::Dashboard) {
+            $updates['edited_by'] = $input->recordedBy;
+            $updates['edited_at'] = now();
+        }
+
+        $sheet->update($updates);
 
         return $sheet->refresh();
     }

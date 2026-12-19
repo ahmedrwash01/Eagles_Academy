@@ -7,6 +7,8 @@ namespace App\Modules\Academy\Actions;
 use App\Modules\Academy\DTOs\TeamData;
 use App\Modules\Academy\Models\Team;
 use App\Modules\Academy\Support\TeamNameGenerator;
+use App\Modules\Training\Enums\SessionType;
+use App\Modules\Training\Models\TrainingSession;
 use Illuminate\Support\Facades\DB;
 
 final class UpdateTeam
@@ -27,6 +29,15 @@ final class UpdateTeam
             ]);
 
             $team->competitions()->sync($data->competitionIds);
+
+            if ($team->wasChanged('coach_id') && $data->coachId !== null) {
+                TrainingSession::withoutBranchScope()
+                    ->where('team_id', $team->id)
+                    ->whereNull('cancelled_at')
+                    ->where('starts_at', '>=', now())
+                    ->where('type', '!=', SessionType::Private->value)
+                    ->update(['coach_id' => $data->coachId]);
+            }
 
             return $team->refresh();
         });

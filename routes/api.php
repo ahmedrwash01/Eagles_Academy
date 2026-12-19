@@ -35,6 +35,7 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/banners', [BannerApiController::class, 'index']);
         Route::post('/banners/{id}/click', [BannerApiController::class, 'click']);
         Route::get('/news', [ContentApiController::class, 'news']);
+        Route::get('/news/{id}', [ContentApiController::class, 'newsShow']);
         Route::get('/trips', [ContentApiController::class, 'trips']);
         Route::get('/tournaments', [ContentApiController::class, 'tournaments']);
 
@@ -60,6 +61,7 @@ Route::prefix('v1')->group(function (): void {
     Route::middleware('auth:sanctum')->group(function (): void {
         Route::get('/auth/me', [MeController::class, 'show']);
         Route::post('/auth/logout', [MeController::class, 'logout']);
+        Route::delete('/auth/account', [MeController::class, 'destroy']);
 
         Route::post('/players', [PlayerRegistrationController::class, 'store']);
         Route::get('/players/{playerId}/home', PlayerHomeController::class);

@@ -25,7 +25,7 @@ return [
     'empty_teams_description' => 'أنشئ أول فريق وحدد الفئة العمرية والمدرب المسؤول.',
     'statuses' => [
         'on_pitch' => 'في الملعب الآن',
-        'off_duty' => 'غير مكلف حالياً',
+        'off_duty' => 'خارج وقت التمرين',
         'on_leave' => 'في إجازة',
     ],
     'metrics' => [

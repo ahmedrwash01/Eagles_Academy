@@ -1,7 +1,7 @@
-@if ($errors->has('conflict'))
+@if ($errors->any())
   <x-ui::alert variant="danger" class="mb-6">
     <ul class="list-disc space-y-1 ps-5">
-      @foreach ($errors->get('conflict') as $message)
+      @foreach ($errors->all() as $message)
         <li>{{ $message }}</li>
       @endforeach
     </ul>

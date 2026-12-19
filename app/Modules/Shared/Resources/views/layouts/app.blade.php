@@ -9,7 +9,7 @@
 <head>
   <x-layout::head :title="$title ?? null" />
 </head>
-<body class="bg-background text-content antialiased">
+<body class="bg-background text-content antialiased overflow-x-hidden">
   <div x-data class="min-h-screen">
     @if ($hasSidebar)
       <div
@@ -24,14 +24,14 @@
     @endif
 
     <div
-      class="flex min-h-screen flex-col transition-[padding] duration-200"
+      class="flex min-h-screen min-w-0 flex-col transition-[padding] duration-200"
       @if ($hasSidebar)
         :class="$store.sidebar.collapsed ? 'lg:ps-[76px]' : 'lg:ps-[260px]'"
       @endif
     >
       <x-layout::topbar />
 
-      <main class="flex-1 p-4 sm:p-6 lg:p-8">
+      <main class="flex-1 min-w-0 p-3 sm:p-6 lg:p-8">
         {{ $slot }}
       </main>
     </div>

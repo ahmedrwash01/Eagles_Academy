@@ -263,6 +263,16 @@ Call on app startup to populate branches, kit sizes, age limits, evaluation crit
   }
   ```
 
+### 3.9 Delete Account
+Deactivates/removes login access for the authenticated account (`parent`, `player`, or `coach`), deletes all Sanctum tokens, and revokes FCM device tokens.
+- **DELETE** `/auth/account` *(Auth required)*
+- **Response `200 OK`:**
+  ```json
+  {
+    "message": "تم حذف الحساب بنجاح."
+  }
+  ```
+
 ---
 
 ## 4. Parent & Players Area *(Auth required)*

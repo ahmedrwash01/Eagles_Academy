@@ -3,13 +3,14 @@
     <h2 class="font-heading text-[17px] font-extrabold text-content">{{ __('players::messages.fields.section_guardian') }}</h2>
   </x-slot:header>
 
-  <div
-    x-data="guardianLookup({
-      endpoint: @js(route('players.guardian-lookup')),
-      initialPhone: @js((string) old('guardian_phone', $player?->guardian?->phone ?? '')),
-      initialName: @js((string) old('guardian_name', $player?->guardian?->name ?? '')),
-      initialAddress: @js((string) old('guardian_address', $player?->guardian?->address ?? ''))
-    })"
+  <div  
+    data-guardian-config="{{ json_encode([
+      'endpoint' => route('players.guardian-lookup'),
+      'initialPhone' => (string) old('guardian_phone', $player?->guardian?->phone ?? ''),
+      'initialName' => (string) old('guardian_name', $player?->guardian?->name ?? ''),
+      'initialAddress' => (string) old('guardian_address', $player?->guardian?->address ?? ''),
+    ]) }}"
+    x-data="guardianLookup(JSON.parse($el.dataset.guardianConfig))"
     class="space-y-4"
   >
     <template x-if="found">
