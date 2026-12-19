@@ -37,6 +37,19 @@ final class FcmPushGateway implements PushGateway
                     'token' => $token,
                     'notification' => ['title' => $message->title, 'body' => $message->body],
                     'data' => array_map(static fn ($v): string => (string) $v, $message->data),
+                    'android' => [
+                        'notification' => [
+                            'channel_id' => 'academy_whistle',
+                            'sound' => 'whistle',
+                        ],
+                    ],
+                    'apns' => [
+                        'payload' => [
+                            'aps' => [
+                                'sound' => 'whistle.caf',
+                            ],
+                        ],
+                    ],
                 ],
             ]);
 

@@ -56,67 +56,80 @@ final class SendPushChunkJob implements ShouldQueue
         }
 
         $tokensByOwner = $this->loadTokens($recipients->all());
+        $tokensByLocale = [];
+        $recipientTokens = [];
 
-        foreach ($recipients->groupBy('locale') as $locale => $group) {
-            $withTokens = [];
-            $allTokens = [];
+        foreach ($recipients as $recipient) {
+            $ownerKey = $recipient->recipient_type.':'.$recipient->recipient_id;
+            $ownerDevices = $tokensByOwner[$ownerKey] ?? [];
+            if ($ownerDevices === []) {
+                $recipient->update(['push_status' => PushStatus::Skipped, 'delivered_at' => now()]);
 
-            foreach ($group as $recipient) {
-                $ownerTokens = $tokensByOwner[$recipient->recipient_type.':'.$recipient->recipient_id] ?? [];
-                if ($ownerTokens === []) {
-                    $recipient->update(['push_status' => PushStatus::Skipped, 'delivered_at' => now()]);
-                } else {
-                    $withTokens[] = [$recipient, $ownerTokens];
-                    foreach ($ownerTokens as $t) {
-                        $allTokens[] = $t;
-                    }
-                }
-            }
-
-            if ($allTokens === []) {
                 continue;
             }
 
+            $recipientTokens[$recipient->id] = ['recipient' => $recipient, 'tokens' => []];
+            foreach ($ownerDevices as $device) {
+                $deviceLocale = $device['locale'] !== '' ? $device['locale'] : $recipient->locale;
+                $tokensByLocale[$deviceLocale][] = $device['token'];
+                $recipientTokens[$recipient->id]['tokens'][] = $device['token'];
+            }
+        }
+
+        $succeededSet = [];
+        $failedMap = [];
+        $resolvedRoute = $notification->resolvedRoute();
+        $payloadData = [
+            'id' => (string) ($notification->target_id ?? $notification->id),
+            'type' => $notification->type->value,
+            'route' => $resolvedRoute,
+            'notification_id' => (string) $notification->id,
+            'target_type' => (string) $notification->target_type,
+            'target_id' => (string) ($notification->target_id ?? ''),
+            'target_value' => (string) ($notification->target_value ?? ''),
+        ];
+
+        foreach ($tokensByLocale as $locale => $localeTokens) {
             $message = new PushMessage(
                 title: $locale === 'en' && filled($notification->title_en) ? (string) $notification->title_en : $notification->title_ar,
                 body: $locale === 'en' && filled($notification->body_en) ? (string) $notification->body_en : $notification->body_ar,
                 type: $notification->type->value,
-                data: [
-                    'notification_id' => $notification->id,
-                    'target_type' => $notification->target_type,
-                    'target_id' => $notification->target_id ?? '',
-                    'target_value' => $notification->target_value ?? '',
-                ],
+                data: $payloadData,
             );
 
-            $result = $gateway->send($message, array_values(array_unique($allTokens)));
+            $result = $gateway->send($message, array_values(array_unique($localeTokens)));
             foreach ($result->invalidTokens as $invalid) {
                 $tokenService->revoke($invalid);
             }
-
-            $succeededSet = array_flip($result->succeededTokens);
-            foreach ($withTokens as [$recipient, $ownerTokens]) {
-                $ok = false;
-                $err = null;
-                foreach ($ownerTokens as $t) {
-                    if (isset($succeededSet[$t])) {
-                        $ok = true;
-                    } elseif (isset($result->failedTokens[$t])) {
-                        $err = $result->failedTokens[$t];
-                    }
-                }
-                $recipient->update([
-                    'push_status' => $ok ? PushStatus::Sent : PushStatus::Failed,
-                    'push_error' => $ok ? null : $err,
-                    'delivered_at' => $ok ? now() : null,
-                ]);
+            foreach ($result->succeededTokens as $token) {
+                $succeededSet[$token] = true;
             }
+            foreach ($result->failedTokens as $token => $reason) {
+                $failedMap[$token] = $reason;
+            }
+        }
+
+        foreach ($recipientTokens as ['recipient' => $recipient, 'tokens' => $ownerTokens]) {
+            $ok = false;
+            $err = null;
+            foreach ($ownerTokens as $t) {
+                if (isset($succeededSet[$t])) {
+                    $ok = true;
+                } elseif (isset($failedMap[$t])) {
+                    $err = $failedMap[$t];
+                }
+            }
+            $recipient->update([
+                'push_status' => $ok ? PushStatus::Sent : PushStatus::Failed,
+                'push_error' => $ok ? null : $err,
+                'delivered_at' => $ok ? now() : null,
+            ]);
         }
     }
 
     /**
      * @param  list<AppNotificationRecipient>  $recipients
-     * @return array<string, list<string>>
+     * @return array<string, list<array{token: string, locale: string}>>
      */
     private function loadTokens(array $recipients): array
     {
@@ -131,10 +144,13 @@ final class SendPushChunkJob implements ShouldQueue
                 ->where('owner_type', $type)
                 ->whereIn('owner_id', array_unique($ids))
                 ->whereNull('revoked_at')
-                ->get(['owner_id', 'token']);
+                ->get(['owner_id', 'token', 'locale']);
 
             foreach ($rows as $row) {
-                $map[$type.':'.$row->owner_id][] = $row->token;
+                $map[$type.':'.$row->owner_id][] = [
+                    'token' => $row->token,
+                    'locale' => (string) $row->locale,
+                ];
             }
         }
 

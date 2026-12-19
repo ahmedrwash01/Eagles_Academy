@@ -74,10 +74,6 @@ final class AppConfigController
             ->where('key', 'header')
             ->first();
 
-        $academyName = $headerSection !== null
-            ? $pick($headerSection->title_ar, $headerSection->title_en)
-            : null;
-
         $headerValues = $headerSection !== null
             ? $headerSection->items
                 ->map(static fn (AcademyItem $item): ?string => $pick($item->title_ar, $item->title_en))
@@ -94,7 +90,7 @@ final class AppConfigController
         return response()->json([
             'data' => [
                 'academy' => [
-                    'name' => $academyName ?? ($isEn ? 'Al-Nosour Football Academy' : 'أكاديمية النسور لكرة القدم'),
+                    'name' => $isEn ? 'Al-Nosour Football Academy' : 'أكاديمية النسور لكرة القدم',
                     'logo' => $logoUrl,
                     'values' => $headerValues !== []
                         ? $headerValues

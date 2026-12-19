@@ -10,25 +10,26 @@
   $durationVal = old('duration_minutes', $session ? (int) $session->starts_at->diffInMinutes($session->ends_at) : $defaultMinutes);
 @endphp
 
-<x-ui::card
-  data-team-coaches='@json($teamCoaches)'
-  data-team-pitches='@json($teamPitches)'
-  x-data="{
-    type: '{{ $initialType }}',
-    teamCoaches: {},
-    teamPitches: {},
-    coachId: '{{ old('coach_id', $session?->coach_id ?? '') }}',
-    pitchId: '{{ old('pitch_id', $session?->pitch_id ?? '') }}',
-    init() {
-      this.teamCoaches = JSON.parse(this.$el.dataset.teamCoaches || '{}');
-      this.teamPitches = JSON.parse(this.$el.dataset.teamPitches || '{}');
-    },
-    onTeamChange(teamId) {
-      if (this.teamCoaches[teamId]) this.coachId = String(this.teamCoaches[teamId]);
-      if (this.teamPitches[teamId]) this.pitchId = String(this.teamPitches[teamId]);
-    }
-  }"
->
+<x-ui::card>
+  <div
+    data-team-coaches="{{ json_encode($teamCoaches) }}"
+    data-team-pitches="{{ json_encode($teamPitches) }}"
+    x-data="{
+      type: '{{ $initialType }}',
+      teamCoaches: {},
+      teamPitches: {},
+      coachId: '{{ old('coach_id', $session?->coach_id ?? '') }}',
+      pitchId: '{{ old('pitch_id', $session?->pitch_id ?? '') }}',
+      init() {
+        this.teamCoaches = JSON.parse(this.$el.dataset.teamCoaches || '{}');
+        this.teamPitches = JSON.parse(this.$el.dataset.teamPitches || '{}');
+      },
+      onTeamChange(teamId) {
+        if (this.teamCoaches[teamId]) this.coachId = String(this.teamCoaches[teamId]);
+        if (this.teamPitches[teamId]) this.pitchId = String(this.teamPitches[teamId]);
+      }
+    }"
+  >
   <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
     <x-ui::field :label="__('training::messages.sessions.fields.type')" name="type" required>
       <x-ui::select name="type" x-model="type">
@@ -99,5 +100,6 @@
         <x-ui::input type="number" name="repeat_weeks" dir="ltr" min="0" max="12" :value="old('repeat_weeks', 0)" />
       </x-ui::field>
     @endif
+  </div>
   </div>
 </x-ui::card>

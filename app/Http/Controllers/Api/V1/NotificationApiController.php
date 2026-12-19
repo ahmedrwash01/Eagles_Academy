@@ -40,7 +40,7 @@ final class NotificationApiController
                 'body' => $notification->body,
                 'created_at' => $sentAt?->copy()->timezone('Africa/Cairo')->toIso8601String(),
                 'read' => $recipient->read_at !== null,
-                'route' => $notification->target_value,
+                'route' => ($resolved = $notification->resolvedRoute()) !== '' ? $resolved : null,
             ];
         })->values()->all();
 

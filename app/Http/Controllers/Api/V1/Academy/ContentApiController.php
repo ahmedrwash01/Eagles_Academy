@@ -30,13 +30,13 @@ final class ContentApiController
 {
     public function news(Request $request): JsonResponse
     {
-        $nowUtc = now('Africa/Cairo')->utc();
+        $now = now();
         $category = $request->query('category', $request->query('tag'));
 
         $posts = NewsPost::query()
             ->where('status', NewsStatus::Published)
-            ->where(static function ($q) use ($nowUtc): void {
-                $q->whereNull('published_at')->orWhere('published_at', '<=', $nowUtc);
+            ->where(static function ($q) use ($now): void {
+                $q->whereNull('published_at')->orWhere('published_at', '<=', $now);
             })
             ->when(is_string($category) && $category !== '', static fn ($q) => $q->where('category', $category))
             ->orderByDesc('published_at')
@@ -59,12 +59,12 @@ final class ContentApiController
 
     public function newsShow(string $id): JsonResponse
     {
-        $nowUtc = now('Africa/Cairo')->utc();
+        $now = now();
 
         $post = NewsPost::query()
             ->where('status', NewsStatus::Published)
-            ->where(static function ($q) use ($nowUtc): void {
-                $q->whereNull('published_at')->orWhere('published_at', '<=', $nowUtc);
+            ->where(static function ($q) use ($now): void {
+                $q->whereNull('published_at')->orWhere('published_at', '<=', $now);
             })
             ->findOrFail((int) $id);
 

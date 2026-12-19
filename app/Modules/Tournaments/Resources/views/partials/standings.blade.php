@@ -13,11 +13,16 @@
     ])->values()->all();
 @endphp
 
-<x-ui::card x-data="{
-    rows: @js($initialRows),
-    addRow() { this.rows.push({ team_name: '', team_id: '', played: 0, won: 0, drawn: 0, lost: 0, goals_for: 0, goals_against: 0 }); },
-    removeRow(i) { this.rows.splice(i, 1); },
-}">
+<x-ui::card>
+  <div
+    data-rows="{{ json_encode($initialRows) }}"
+    x-data="{
+      rows: [],
+      init() { this.rows = JSON.parse(this.$el.dataset.rows || '[]'); },
+      addRow() { this.rows.push({ team_name: '', team_id: '', played: 0, won: 0, drawn: 0, lost: 0, goals_for: 0, goals_against: 0 }); },
+      removeRow(i) { this.rows.splice(i, 1); },
+    }"
+  >
     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h3 class="text-base font-bold text-text-primary">{{ __('tournaments::messages.sections.standings') }}</h3>
         <div class="flex items-center gap-2">
@@ -77,4 +82,5 @@
             <x-ui::button type="submit" variant="primary" size="sm">{{ __('tournaments::messages.actions.save_standings') }}</x-ui::button>
         </div>
     </form>
+  </div>
 </x-ui::card>

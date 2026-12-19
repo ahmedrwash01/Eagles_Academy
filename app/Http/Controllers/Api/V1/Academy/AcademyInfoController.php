@@ -75,7 +75,15 @@ final class AcademyInfoController
             ->where('key', 'first_team')
             ->first();
 
-        $team = Team::withoutBranchScope()->with('coach')->orderByDesc('id')->first();
+        $team = Team::withoutBranchScope()
+            ->with('coach')
+            ->where(static function ($q): void {
+                $q->where('name_ar', 'like', '%الفريق الأول%')
+                    ->orWhere('name_en', 'like', '%First Team%');
+            })
+            ->orderBy('id')
+            ->first()
+            ?? Team::withoutBranchScope()->with('coach')->orderBy('id')->first();
         $squad = $team === null ? [] : Player::withoutBranchScope()
             ->with('team')
             ->where('team_id', $team->id)

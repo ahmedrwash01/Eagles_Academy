@@ -89,6 +89,25 @@ final class AppNotification extends Model
         return $this->morphTo();
     }
 
+    public function resolvedRoute(): string
+    {
+        return match ($this->target_type) {
+            'news' => $this->target_id !== null ? '/news/'.$this->target_id : '/news',
+            'trip' => $this->target_id !== null ? '/trips/'.$this->target_id : '/trips',
+            'event' => $this->target_id !== null ? '/events/'.$this->target_id : '/events',
+            'complaint' => $this->target_id !== null ? '/complaints/'.$this->target_id : '/complaints',
+            'player' => $this->target_id !== null ? '/players/'.$this->target_id : '',
+            'app_screen' => $this->target_value !== null && $this->target_value !== ''
+                ? '/'.ltrim($this->target_value, '/')
+                : '/notifications',
+            'academy_section' => $this->target_value !== null && $this->target_value !== ''
+                ? '/academy/'.ltrim($this->target_value, '/')
+                : '',
+            'link', 'route' => (string) ($this->target_value ?? ''),
+            default => (string) ($this->target_value ?? ''),
+        };
+    }
+
     protected function title(): Attribute
     {
         return Attribute::get(fn (): string => $this->localized('title'));
